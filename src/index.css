@@ -1,0 +1,563 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THEME COLOR VARIABLES — RGB channel format for Tailwind
+   Allows bg-black/70, text-off-white/50 etc to work in both modes
+   ============================================================ */
+
+/* --- Dark Mode (default) --- */
+:root,
+[data-theme="dark"] {
+  --tw-black: 12 12 11;
+  /* #0C0C0B */
+  --tw-surface: 22 22 20;
+  /* #161614 */
+  --tw-surface-2: 30 30 27;
+  /* #1E1E1B */
+  --tw-off-white: 240 237 230;
+  /* #F0EDE6 */
+  --tw-muted: 136 136 128;
+  /* #888880 */
+  --tw-accent: 200 169 110;
+  /* #C8A96E */
+  --tw-accent-dark: 168 137 62;
+  /* #A8893E */
+
+  /* Semantic aliases used in pure CSS sections */
+  --theme-bg: #0C0C0B;
+  --theme-surface: #161614;
+  --theme-text: #F0EDE6;
+  --theme-muted: #888880;
+  --theme-accent: #C8A96E;
+  --theme-border: rgba(255, 255, 255, 0.08);
+  --theme-border-light: rgba(255, 255, 255, 0.06);
+  --theme-shadow: rgba(0, 0, 0, 0.30);
+  --theme-navbar-bg: rgba(12, 12, 11, 0.95);
+  --theme-overlay: rgba(12, 12, 11, 0.72);
+}
+
+/* --- Light Mode --- */
+[data-theme="light"] {
+  --tw-black: 250 248 244;
+  /* #FAF8F4 — warm ivory background */
+  --tw-surface: 242 239 233;
+  /* #F2EFE9 — card backgrounds */
+  --tw-surface-2: 237 234 227;
+  /* #EDEAE3 — input backgrounds */
+  --tw-off-white: 26 24 20;
+  /* #1A1814 — near-black primary text */
+  --tw-muted: 92 87 79;
+  /* #5C574F — warm brown-grey muted text */
+  --tw-accent: 184 146 42;
+  /* #B8922A — deeper gold on light bg */
+  --tw-accent-dark: 154 120 32;
+  /* #9A7820 — darker gold hover */
+
+  /* Semantic aliases */
+  --theme-bg: #FAF8F4;
+  --theme-surface: #F2EFE9;
+  --theme-text: #1A1814;
+  --theme-muted: #5C574F;
+  --theme-accent: #B8922A;
+  --theme-border: rgba(26, 24, 20, 0.10);
+  --theme-border-light: rgba(26, 24, 20, 0.08);
+  --theme-shadow: rgba(26, 24, 20, 0.08);
+  --theme-navbar-bg: rgba(250, 248, 244, 0.92);
+  --theme-overlay: rgba(26, 24, 20, 0.50);
+}
+
+/* ============================================================
+   SMOOTH THEME TRANSITION
+   Applied to major layout containers only to avoid
+   conflicting with existing component-level hover transitions
+   ============================================================ */
+body,
+header,
+.cart-drawer-panel,
+.filter-sidebar-panel {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+/* ============================================================
+   BORDER COLOR FIX FOR LIGHT MODE
+   border-white/* classes are Tailwind built-ins (always white).
+   In light mode, override these to dark hairlines instead.
+   ============================================================ */
+[data-theme="light"] [class*="border-white"] {
+  border-color: var(--theme-border) !important;
+}
+
+/* ============================================================
+   ALWAYS-DARK OVERLAYS
+   Cart backdrop, mobile filter backdrop — must stay dark
+   so the slide-in panels are readable against dimmed content.
+   ============================================================ */
+.always-dark-overlay {
+  background-color: var(--theme-overlay) !important;
+}
+
+/* ============================================================
+   FOOTER — ALWAYS DARK (luxury contrast anchor)
+   User explicitly requested footer stays dark in both modes.
+   ============================================================ */
+.footer-always-dark {
+  background-color: #1A1814 !important;
+}
+
+[data-theme="light"] .footer-always-dark {
+  background-color: #1A1814 !important;
+}
+
+/* Keep all text inside footer readable on dark background */
+[data-theme="light"] .footer-always-dark *:not(.text-accent):not(.text-off-white) {
+  --tw-off-white: 240 237 230;
+  --tw-muted: 136 136 128;
+  --tw-accent: 200 169 110;
+}
+
+[data-theme="light"] .footer-always-dark p,
+[data-theme="light"] .footer-always-dark span,
+[data-theme="light"] .footer-always-dark a,
+[data-theme="light"] .footer-always-dark h4 {
+  color: #888880;
+}
+
+[data-theme="light"] .footer-always-dark a:hover {
+  color: #F0EDE6 !important;
+}
+
+[data-theme="light"] .footer-always-dark .text-off-white {
+  color: #F0EDE6 !important;
+}
+
+[data-theme="light"] .footer-always-dark .text-accent {
+  color: #C8A96E !important;
+}
+
+[data-theme="light"] .footer-always-dark [class*="border-white"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="light"] .footer-always-dark input {
+  background-color: #222220 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #F0EDE6 !important;
+}
+
+[data-theme="light"] .footer-always-dark button {
+  background-color: #C8A96E !important;
+  color: #0C0C0B !important;
+}
+
+/* ============================================================
+   HERO SECTION — LIGHT MODE OVERLAY ADJUSTMENT
+   In light mode, use a warmer left-biased gradient to keep
+   the editorial headline readable over the photo.
+   ============================================================ */
+[data-theme="light"] .hero-gradient-overlay {
+  background: linear-gradient(to right,
+      rgba(250, 248, 244, 0.88) 30%,
+      rgba(250, 248, 244, 0.50) 60%,
+      rgba(250, 248, 244, 0.15) 100%);
+}
+
+[data-theme="dark"] .hero-gradient-overlay {
+  background: linear-gradient(to right, rgba(12, 12, 11, 0.85) 0%, rgba(12, 12, 11, 0) 100%);
+}
+
+/* ============================================================
+   PRODUCT CARD — LIGHT MODE SHADOW
+   Cards get a soft warm shadow lift in light mode
+   ============================================================ */
+[data-theme="light"] .product-card {
+  box-shadow: 0 2px 16px rgba(26, 24, 20, 0.06);
+}
+
+[data-theme="light"] .product-card:hover {
+  box-shadow: 0 8px 32px rgba(26, 24, 20, 0.12);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR — update to match theme
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-muted);
+}
+
+/* ============================================================
+   RANGE INPUT — uses accent color which auto-themes
+   ============================================================ */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--theme-border);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--theme-accent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ============================================================
+   GLOBAL BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* Custom cursor */
+#cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--theme-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+  will-change: transform;
+}
+
+#cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(200, 169, 110, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  will-change: transform;
+}
+
+body.cursor-hover #cursor-dot {
+  width: 14px;
+  height: 14px;
+}
+
+body.cursor-hover #cursor-ring {
+  width: 56px;
+  height: 56px;
+  opacity: 0.6;
+}
+
+/* Scroll reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+/* Selection */
+::selection {
+  background: var(--theme-accent);
+  color: var(--theme-bg);
+}
+
+/* Cart / quick view overlay */
+.product-card .quick-view-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .quick-view-overlay {
+  opacity: 1;
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Theme toggle pill */
+.theme-pill {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.theme-pill:hover {
+  box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.2);
+}
+
+[data-theme="light"] .theme-pill:hover {
+  box-shadow: 0 0 0 3px rgba(184, 146, 42, 0.2);
+}
+
+.theme-pill-track {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  transition: background 0.35s ease;
+}
+
+.theme-pill-circle {
+  position: absolute;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s ease;
+}
+
+/* ============================================================
+   LIGHT MODE — DIRECT TAILWIND CLASS OVERRIDES
+   These ensure every Tailwind color utility re-maps correctly
+   in light mode, regardless of CSS variable support at build time.
+   ============================================================ */
+
+/* --- Backgrounds --- */
+[data-theme="light"] .bg-black {
+  background-color: #FAF8F4 !important;
+}
+
+[data-theme="light"] .bg-surface {
+  background-color: #F2EFE9 !important;
+}
+
+[data-theme="light"] .bg-surface-2 {
+  background-color: #EDEAE3 !important;
+}
+
+[data-theme="light"] .bg-accent {
+  background-color: #B8922A !important;
+}
+
+[data-theme="light"] .bg-accent-dark {
+  background-color: #9A7820 !important;
+}
+
+[data-theme="light"] .bg-accent\/10 {
+  background-color: rgba(184, 146, 42, 0.1) !important;
+}
+
+/* bg-black with opacity: re-map the partially transparent cases */
+[data-theme="light"] .bg-black\/60 {
+  background-color: rgba(250, 248, 244, 0.6) !important;
+}
+
+[data-theme="light"] .bg-black\/70 {
+  background-color: rgba(26, 24, 20, 0.45) !important;
+}
+
+[data-theme="light"] .bg-black\/80 {
+  background-color: rgba(250, 248, 244, 0.8) !important;
+}
+
+[data-theme="light"] .bg-black\/90 {
+  background-color: rgba(250, 248, 244, 0.9) !important;
+}
+
+[data-theme="light"] .bg-black\/95 {
+  background-color: rgba(250, 248, 244, 0.95) !important;
+}
+
+/* Hover background states */
+[data-theme="light"] .hover\:bg-accent-dark:hover {
+  background-color: #9A7820 !important;
+}
+
+[data-theme="light"] .hover\:bg-accent:hover {
+  background-color: #B8922A !important;
+}
+
+/* --- Text Colors --- */
+[data-theme="light"] .text-off-white {
+  color: #1A1814 !important;
+}
+
+[data-theme="light"] .text-muted {
+  color: #5C574F !important;
+}
+
+[data-theme="light"] .text-accent {
+  color: #B8922A !important;
+}
+
+[data-theme="light"] .text-black {
+  color: #FAF8F4 !important;
+}
+
+/* Muted with opacity */
+[data-theme="light"] .text-muted\/60 {
+  color: rgba(92, 87, 79, 0.6) !important;
+}
+
+[data-theme="light"] .text-muted\/40 {
+  color: rgba(92, 87, 79, 0.4) !important;
+}
+
+[data-theme="light"] .text-off-white\/60 {
+  color: rgba(26, 24, 20, 0.6) !important;
+}
+
+/* Hover text */
+[data-theme="light"] .hover\:text-off-white:hover {
+  color: #1A1814 !important;
+}
+
+[data-theme="light"] .hover\:text-accent:hover {
+  color: #B8922A !important;
+}
+
+/* --- Border Colors --- */
+[data-theme="light"] .border-accent {
+  border-color: #B8922A !important;
+}
+
+[data-theme="light"] .border-accent\/30 {
+  border-color: rgba(184, 146, 42, 0.3) !important;
+}
+
+[data-theme="light"] .border-accent\/50 {
+  border-color: rgba(184, 146, 42, 0.5) !important;
+}
+
+[data-theme="light"] .hover\:border-accent\/50:hover {
+  border-color: rgba(184, 146, 42, 0.5) !important;
+}
+
+/* --- Placeholder Colors --- */
+[data-theme="light"] .placeholder-muted\/40::placeholder {
+  color: rgba(92, 87, 79, 0.4) !important;
+}
+
+[data-theme="light"] .placeholder-muted\/50::placeholder {
+  color: rgba(92, 87, 79, 0.5) !important;
+}
+
+[data-theme="light"] .placeholder-muted\/30::placeholder {
+  color: rgba(92, 87, 79, 0.3) !important;
+}
+
+/* --- Focus Ring --- */
+[data-theme="light"] .focus\:border-accent\/50:focus {
+  border-color: rgba(184, 146, 42, 0.5) !important;
+}
+
+/* --- accent/10 background badge --- */
+[data-theme="light"] .bg-accent\/10 {
+  background-color: rgba(184, 146, 42, 0.12) !important;
+}
+
+/* --- Product Card "Add to Cart" ghost button inverted for light mode --- */
+[data-theme="light"] .product-card [class*="border-white"] {
+  border-color: rgba(26, 24, 20, 0.15) !important;
+}
+
+/* Gradient overlays in sections — re-target from-black etc */
+[data-theme="light"] .from-black {
+  --tw-gradient-from: #FAF8F4;
+}
+
+[data-theme="light"] .via-black\/60 {
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(250, 248, 244, 0.6), var(--tw-gradient-to);
+}
+
+[data-theme="light"] .via-black\/50 {
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(250, 248, 244, 0.5), var(--tw-gradient-to);
+}
+
+/* Select elements pick up surface bg */
+[data-theme="light"] select {
+  background-color: #F2EFE9 !important;
+  color: #5C574F !important;
+}
+
+[data-theme="light"] select option {
+  background-color: #F2EFE9;
+  color: #1A1814;
+}
+
+/* Cart pill on navbar badge */
+[data-theme="light"] .bg-accent.text-black {
+  background-color: #B8922A !important;
+  color: #FAF8F4 !important;
+}
