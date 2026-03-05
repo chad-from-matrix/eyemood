@@ -1,21 +1,24 @@
 import { Link } from 'react-router-dom';
-
-const footerLinks = {
-    Shop: [
-        { label: 'New Arrivals', path: '/shop?filter=new' },
-        { label: 'Bestsellers', path: '/shop?filter=bestseller' },
-        { label: 'Men', path: '/shop?category=Men' },
-        { label: 'Women', path: '/shop?category=Women' },
-    ],
-    Help: [
-        { label: 'Size Guide', path: '/about' },
-        { label: 'Shipping & Returns', path: '/about' },
-        { label: 'Contact', path: '/about' },
-        { label: 'FAQ', path: '/about' },
-    ],
-};
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
+    const { t } = useLanguage();
+
+    const footerLinks = {
+        Shop: [
+            { label: t('nav.eyeglasses'), path: '/eyeglasses' },
+            { label: t('nav.sunglasses'), path: '/sunglasses' },
+            { label: t('nav.accessories'), path: '/accessories' },
+            { label: t('nav.about'), path: '/about' },
+        ],
+        Help: [
+            { label: t('product_detail.size_guide'), path: '/about' },
+            { label: t('product_detail.shipping_returns'), path: '/about' },
+            { label: t('footer.contact'), path: '/about' },
+            { label: t('footer.faq'), path: '/about' },
+        ],
+    };
+
     return (
         <footer className="footer-always-dark border-t pt-16 pb-8 mt-auto" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
             <div className="max-w-[1440px] mx-auto px-6 md:px-10">
@@ -26,7 +29,7 @@ export default function Footer() {
                             EYEMOOD
                         </Link>
                         <p className="text-muted font-sans text-sm leading-relaxed mb-6">
-                            Frames for the considered eye. Handcrafted optical precision meets editorial vision.
+                            {t('hero.subtext')}
                         </p>
                         <div className="flex gap-4">
                             {['Instagram', 'Pinterest', 'Twitter'].map((social) => (
@@ -62,8 +65,8 @@ export default function Footer() {
 
                     {/* Newsletter */}
                     <div>
-                        <h4 className="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-6">Stay in focus</h4>
-                        <p className="text-muted text-sm mb-4">New drops, editorial content, and early access.</p>
+                        <h4 className="font-mono text-xs tracking-[0.2em] text-muted uppercase mb-6">{t('footer.subscribe_heading')}</h4>
+                        <p className="text-muted text-sm mb-4">{t('home.email_title')}</p>
                         <form className="flex flex-col gap-2" onSubmit={(e) => e.preventDefault()}>
                             <input
                                 type="email"
@@ -74,7 +77,7 @@ export default function Footer() {
                                 type="submit"
                                 className="bg-accent text-black font-sans text-sm tracking-wider uppercase py-3 hover:bg-accent-dark transition-colors duration-300"
                             >
-                                Subscribe
+                                {t('footer.subscribe_button')}
                             </button>
                         </form>
                     </div>
@@ -82,11 +85,11 @@ export default function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="border-t border-white/[0.06] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="font-mono text-xs text-muted">© 2026 EYEMOOD. All rights reserved.</p>
+                    <p className="font-mono text-xs text-muted">© 2026 EYEMOOD. {t('footer.rights')}</p>
                     <div className="flex gap-6">
-                        {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((item) => (
-                            <a key={item} href="#" className="font-mono text-xs text-muted hover:text-off-white transition-colors duration-300">
-                                {item}
+                        {[{ key: 'footer.privacy', default: 'Privacy Policy' }, { key: 'footer.terms', default: 'Terms of Service' }, { key: 'footer.cookie', default: 'Cookie Policy' }].map((item) => (
+                            <a key={item.key} href="#" className="font-mono text-xs text-muted hover:text-off-white transition-colors duration-300">
+                                {t(item.key, item.default)}
                             </a>
                         ))}
                     </div>

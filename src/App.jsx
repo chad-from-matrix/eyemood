@@ -1,16 +1,28 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
-import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
+import { CartPopupProvider } from './context/CartPopupContext';
+import { AuthProvider } from './context/AuthContext';
+
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Shop from './pages/Shop';
+import CategoryPage from './pages/CategoryPage';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import About from './pages/About';
+import Account from './pages/Account';
+import AddToCartPopup from './components/AddToCartPopup';
+import LensSelectionModal from './components/LensSelectionModal';
+import AuthModal from './components/AuthModal';
+import AnnouncementBar from './components/AnnouncementBar';
+import WhatsAppButton from './components/WhatsAppButton';
+
+import AdminRoute from './admin/AdminRoute';
+import AdminLayout from './admin/AdminLayout';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -27,6 +39,7 @@ function AppShell() {
     <>
       <CustomCursor />
       <ScrollToTop />
+      <AnnouncementBar />
       <Navbar />
       <div
         key={location.pathname}
@@ -34,29 +47,44 @@ function AppShell() {
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<Shop />} />
+          <Route path="/eyeglasses" element={<CategoryPage category="eyeglasses" />} />
+          <Route path="/sunglasses" element={<CategoryPage category="sunglasses" />} />
+          <Route path="/accessories" element={<CategoryPage category="accessories" />} />
+          <Route path="/shop" element={<Navigate to="/eyeglasses" replace />} />
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/about" element={<About />} />
+          <Route path="/account" element={<Account />} />
           {/* Catch-all: redirect to home */}
           <Route path="*" element={<Home />} />
         </Routes>
       </div>
       <Footer />
+      <AddToCartPopup />
+      <LensSelectionModal />
+      <AuthModal />
+      <WhatsAppButton />
     </>
   );
 }
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <CartProvider>
-          <WishlistProvider>
-            <AppShell />
-          </WishlistProvider>
-        </CartProvider>
-      </Router>
-    </ThemeProvider>
+    <Router>
+      <LanguageProvider>
+        <AuthProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <CartPopupProvider>
+                <Routes>
+                  <Route path="/admin/*" element={<AdminRoute><AdminLayout /></AdminRoute>} />
+                  <Route path="*" element={<AppShell />} />
+                </Routes>
+              </CartPopupProvider>
+            </WishlistProvider>
+          </CartProvider>
+        </AuthProvider>
+      </LanguageProvider>
+    </Router>
   );
 }

@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function CartDrawer({ open, onClose }) {
     const { cart, removeItem, updateQuantity, subtotal, clearCart } = useCart();
+    const { t, language } = useLanguage();
 
     useEffect(() => {
         if (open) document.body.style.overflow = 'hidden';
@@ -24,14 +26,14 @@ export default function CartDrawer({ open, onClose }) {
 
             {/* Drawer */}
             <div
-                className={`fixed top-0 right-0 h-full w-full max-w-[440px] z-[201] bg-surface flex flex-col border-l border-white/[0.06] transition-transform duration-400 ease-out ${open ? 'translate-x-0' : 'translate-x-full'
+                className={`fixed top-0 ${language === 'ar' ? 'left-0 border-r translate-x-[-100%]' : 'right-0 border-l translate-x-[100%]'} h-full w-full max-w-[440px] z-[201] bg-surface flex flex-col border-white/[0.06] transition-transform duration-400 ease-out ${open ? 'translate-x-[0!important]' : ''
                     }`}
             >
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.06]">
                     <div>
-                        <h2 className="font-serif text-xl text-off-white">Your Cart</h2>
-                        <p className="font-mono text-xs text-muted mt-0.5">{cart.length} item{cart.length !== 1 ? 's' : ''}</p>
+                        <h2 className="font-serif text-xl text-off-white">{t('cart.your_cart')}</h2>
+                        <p className="font-mono text-xs text-muted mt-0.5">{cart.length} {cart.length === 1 ? t('cart.item') : t('cart.items')}</p>
                     </div>
                     <button
                         onClick={onClose}
@@ -54,10 +56,10 @@ export default function CartDrawer({ open, onClose }) {
                                 <line x1="3" y1="6" x2="21" y2="6" />
                                 <path d="M16 10a4 4 0 0 1-8 0" />
                             </svg>
-                            <p className="font-serif text-xl text-muted mb-2">Your bag is empty</p>
-                            <p className="font-sans text-sm text-muted/60 mb-6">Explore our collection and find your frames.</p>
+                            <p className="font-serif text-xl text-muted mb-2">{t('cart.bag_empty')}</p>
+                            <p className="font-sans text-sm text-muted/60 mb-6">{t('cart.explore_collection_desc')}</p>
                             <button onClick={onClose} className="font-mono text-xs tracking-widest uppercase text-accent border border-accent/30 px-6 py-2.5 hover:bg-accent hover:text-black transition-all duration-300">
-                                Continue Shopping
+                                {t('cart.continue_shopping')}
                             </button>
                         </div>
                     ) : (
@@ -73,7 +75,7 @@ export default function CartDrawer({ open, onClose }) {
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-start justify-between gap-2">
                                         <div>
-                                            <p className="font-mono text-[10px] tracking-widest text-muted uppercase mb-1">{item.category}</p>
+                                            <p className="font-mono text-[10px] tracking-widest text-muted uppercase mb-1">{item.gender || item.category}</p>
                                             <Link to={`/product/${item.id}`} onClick={onClose} className="font-serif text-base text-off-white hover:text-accent transition-colors duration-300 leading-tight">
                                                 {item.name}
                                             </Link>
@@ -82,8 +84,22 @@ export default function CartDrawer({ open, onClose }) {
                                                     <span className="w-2.5 h-2.5 rounded-full border border-white/20" style={{ backgroundColor: item.color }} />
                                                 </div>
                                             )}
+                                            {item.lensData && (
+                                                <p className="font-mono text-[9px] text-muted/60 mt-1 leading-relaxed">
+                                                    {item.lensData.lensPackage || item.lensData.powerTypeLabel}
+                                                    {item.lensData.prescription && item.lensData.prescription.leftSph != null && (
+                                                        <> | SPH: {typeof item.lensData.prescription.leftSph === 'number' ? item.lensData.prescription.leftSph.toFixed(2) : '—'} / {typeof item.lensData.prescription.rightSph === 'number' ? item.lensData.prescription.rightSph.toFixed(2) : '—'}</>
+                                                    )}
+                                                    {item.lensData.prescription && item.lensData.prescription.leftCyl != null && (
+                                                        <> | CYL: {typeof item.lensData.prescription.leftCyl === 'number' ? item.lensData.prescription.leftCyl.toFixed(2) : '—'} / {typeof item.lensData.prescription.rightCyl === 'number' ? item.lensData.prescription.rightCyl.toFixed(2) : '—'}</>
+                                                    )}
+                                                    {item.lensData.prescription && item.lensData.prescription.leftAxis && (
+                                                        <> | Axis: {item.lensData.prescription.leftAxis} / {item.lensData.prescription.rightAxis}</>
+                                                    )}
+                                                </p>
+                                            )}
                                         </div>
-                                        <p className="font-mono text-sm text-accent shrink-0">${item.price}</p>
+                                        <p className="font-mono text-sm text-accent shrink-0">{language === 'ar' ? `ر.س ${item.price}` : `$${item.price}`}</p>
                                     </div>
 
                                     {/* Quantity controls */}
@@ -91,7 +107,7 @@ export default function CartDrawer({ open, onClose }) {
                                         <div className="flex items-center border border-white/[0.08]">
                                             <button
                                                 onClick={() => updateQuantity(item.id, item.color, item.quantity - 1)}
-                                                className="w-8 h-8 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-lg"
+                                                className={`w-8 h-8 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-lg border-white/[0.08] ${language === 'ar' ? 'border-l' : 'border-r'}`}
                                                 aria-label="Decrease quantity"
                                             >
                                                 −
@@ -99,7 +115,7 @@ export default function CartDrawer({ open, onClose }) {
                                             <span className="w-8 text-center font-mono text-sm text-off-white">{item.quantity}</span>
                                             <button
                                                 onClick={() => updateQuantity(item.id, item.color, item.quantity + 1)}
-                                                className="w-8 h-8 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-lg"
+                                                className={`w-8 h-8 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-lg border-white/[0.08] ${language === 'ar' ? 'border-r' : 'border-l'}`}
                                                 aria-label="Increase quantity"
                                             >
                                                 +
@@ -110,7 +126,7 @@ export default function CartDrawer({ open, onClose }) {
                                             className="font-mono text-[10px] tracking-widest uppercase text-muted hover:text-red-400 transition-colors duration-300"
                                             aria-label="Remove item"
                                         >
-                                            Remove
+                                            {t('cart.remove')}
                                         </button>
                                     </div>
                                 </div>
@@ -124,19 +140,19 @@ export default function CartDrawer({ open, onClose }) {
                     <div className="px-6 py-6 border-t border-white/[0.06] space-y-4">
                         <div className="space-y-2">
                             <div className="flex justify-between font-sans text-sm text-muted">
-                                <span>Subtotal</span>
-                                <span>${subtotal.toFixed(2)}</span>
+                                <span>{t('cart.subtotal')}</span>
+                                <span>{language === 'ar' ? `ر.س ${subtotal.toFixed(2)}` : `$${subtotal.toFixed(2)}`}</span>
                             </div>
                             <div className="flex justify-between font-sans text-sm text-muted">
-                                <span>Shipping</span>
-                                <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+                                <span>{t('cart.shipping')}</span>
+                                <span>{shipping === 0 ? t('cart.free') : (language === 'ar' ? `ر.س ${shipping.toFixed(2)}` : `$${shipping.toFixed(2)}`)}</span>
                             </div>
                             {shipping === 15 && (
-                                <p className="font-mono text-[10px] text-muted/60">Free shipping on orders over $400</p>
+                                <p className="font-mono text-[10px] text-muted/60">{t('cart.free_shipping_over')}</p>
                             )}
                             <div className="flex justify-between font-serif text-xl text-off-white pt-2 border-t border-white/[0.06]">
-                                <span>Total</span>
-                                <span className="text-accent">${(subtotal + shipping).toFixed(2)}</span>
+                                <span>{t('cart.total')}</span>
+                                <span className="text-accent">{language === 'ar' ? `ر.س ${(subtotal + shipping).toFixed(2)}` : `$${(subtotal + shipping).toFixed(2)}`}</span>
                             </div>
                         </div>
 
@@ -145,13 +161,13 @@ export default function CartDrawer({ open, onClose }) {
                             onClick={onClose}
                             className="block w-full bg-accent text-black font-mono text-xs tracking-widest uppercase py-4 text-center hover:bg-accent-dark transition-colors duration-300"
                         >
-                            Proceed to Checkout
+                            {t('cart.checkout')}
                         </Link>
                         <button
                             onClick={clearCart}
                             className="w-full text-center font-mono text-[10px] tracking-widest uppercase text-muted hover:text-off-white transition-colors duration-300 py-1"
                         >
-                            Clear Cart
+                            {t('cart.clear_cart')}
                         </button>
                     </div>
                 )}

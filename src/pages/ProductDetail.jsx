@@ -3,56 +3,55 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { products } from '../data/products';
 import ImageGallery from '../components/ImageGallery';
 import ProductCard from '../components/ProductCard';
-import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-
-const tabs = ['Description', 'Lens Details', 'Shipping & Returns'];
+import { useLanguage } from '../context/LanguageContext';
+import { useCartPopup } from '../context/CartPopupContext';
 
 export default function ProductDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
     const product = products.find((p) => p.id === parseInt(id));
+    const { t, language } = useLanguage();
 
     const [selectedColor, setSelectedColor] = useState(product?.colors[0]);
     const [quantity, setQuantity] = useState(1);
     const [activeTab, setActiveTab] = useState(0);
-    const [addedToCart, setAddedToCart] = useState(false);
 
-    const { addItem } = useCart();
+    const { openLensModal } = useCartPopup();
     const { toggleWishlist, isWishlisted } = useWishlist();
+
+    const tabs = [t('product_detail.description'), t('product_detail.lens_details'), t('product_detail.shipping_returns')];
 
     if (!product) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center pt-20">
-                <p className="font-serif text-2xl text-muted mb-4">Product not found</p>
-                <Link to="/shop" className="font-mono text-xs tracking-widest uppercase text-accent border border-accent/30 px-6 py-3 hover:bg-accent hover:text-black transition-all duration-300">
-                    Back to Shop
+                <p className="font-serif text-2xl text-muted mb-4">{t('product_detail.not_found')}</p>
+                <Link to="/eyeglasses" className="font-mono text-xs tracking-widest uppercase text-accent border border-accent/30 px-6 py-3 hover:bg-accent hover:text-black transition-all duration-300">
+                    {t('product_detail.back_to_shop')}
                 </Link>
             </div>
         );
     }
 
     const related = products
-        .filter((p) => p.id !== product.id && (p.frameShape === product.frameShape || p.category === product.category))
+        .filter((p) => p.id !== product.id && (p.frameShape === product.frameShape || p.gender === product.gender))
         .slice(0, 4);
 
     const handleAddToCart = () => {
         if (!product.inStock) return;
-        addItem({ ...product, color: selectedColor, quantity });
-        setAddedToCart(true);
-        setTimeout(() => setAddedToCart(false), 2000);
+        openLensModal({ ...product, color: selectedColor, quantity });
     };
 
     const tabContent = [
         product.description +
-        '\n\nAll EYEMOOD frames are handcrafted using premium acetate and titanium alloys sourced from certified suppliers. Each pair undergoes a 38-step quality assurance process before leaving our studio.',
-        `Lens Type: ${product.lensType}\n\n${product.lensType === 'Clear'
-            ? 'Crystal-clear optical-grade polycarbonate lenses. Anti-reflective coating. 1.6 index. Lightweight and impact-resistant.'
+        (language === 'ar' ? '\n\nجميع إطارات EYEMOOD مصنوعة يدويًا باستخدام أسيتات ممتازة وسبائك تيتانيوم من موردين معتمدين. يخضع كل زوج لعملية ضمان جودة من 38 خطوة قبل مغادرة الاستوديو لدينا.' : '\n\nAll EYEMOOD frames are handcrafted using premium acetate and titanium alloys sourced from certified suppliers. Each pair undergoes a 38-step quality assurance process before leaving our studio.'),
+        `${t('product_detail.lens_details')}: ${product.lensType}\n\n${product.lensType === 'Clear'
+            ? (language === 'ar' ? 'عدسات بولي كربونات بصرية شفافة للغاية. طلاء مضاد للانعكاس. مؤشر 1.6. خفيفة الوزن ومقاومة للصدمات.' : 'Crystal-clear optical-grade polycarbonate lenses. Anti-reflective coating. 1.6 index. Lightweight and impact-resistant.')
             : product.lensType === 'Tinted'
-                ? 'Premium gradient tinted lenses. 85% light transmission. UV400 protection. Scratch-resistant coating included.'
-                : 'Photochromic lenses that adapt from clear indoors to dark outdoors in under 30 seconds. UV400 protection. Temperature-activated technology.'
+                ? (language === 'ar' ? 'عدسات ملونة متدرجة ممتازة. انتقال الضوء 85٪. حماية UV400. يتضمن طلاء مقاوم للخدش.' : 'Premium gradient tinted lenses. 85% light transmission. UV400 protection. Scratch-resistant coating included.')
+                : (language === 'ar' ? 'عدسات متلونة بالضوء تتكيف من الداخل الشفاف إلى الخارج المظلم في أقل من 30 ثانية. حماية UV400. تقنية تنشيط درجة الحرارة.' : 'Photochromic lenses that adapt from clear indoors to dark outdoors in under 30 seconds. UV400 protection. Temperature-activated technology.')
         }`,
-        `Free shipping on orders over $400.\n\nStandard shipping (3–5 business days): $15\nExpress shipping (1–2 business days): $25\n\nAll EYEMOOD purchases come with a 30-day return window. Frames must be in original condition with packaging intact. Prescription lenses are non-returnable.\n\nOur Lifetime Frame Guarantee covers any manufacturing defects — at no charge.`,
+        language === 'ar' ? `شحن مجاني على الطلبات التي تزيد عن 400 دولار.\n\nشحن قياسي (3-5 أيام عمل): 15 دولار\nشحن سريع (1-2 يوما عمل): 25 دولار\n\nتأتي جميع مشتريات EYEMOOD بمدة إرجاع تبلغ 30 يوماً. يجب أن تكون الإطارات في حالتها الأصلية مع التغليف. العدسات الطبية غير قابلة للإرجاع.\n\nيغطي ضمان إطار مدى الحياة لدينا أي عيوب تصنيع - بدون تكلفة.` : `Free shipping on orders over $400.\n\nStandard shipping (3–5 business days): $15\nExpress shipping (1–2 business days): $25\n\nAll EYEMOOD purchases come with a 30-day return window. Frames must be in original condition with packaging intact. Prescription lenses are non-returnable.\n\nOur Lifetime Frame Guarantee covers any manufacturing defects — at no charge.`,
     ];
 
     return (
@@ -60,10 +59,10 @@ export default function ProductDetail() {
             {/* Breadcrumb */}
             <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-4 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-muted">
-                    <Link to="/" className="hover:text-off-white transition-colors duration-300">Home</Link>
-                    <span>/</span>
-                    <Link to="/shop" className="hover:text-off-white transition-colors duration-300">Shop</Link>
-                    <span>/</span>
+                    <Link to="/" className="hover:text-off-white transition-colors duration-300">{t('product_detail.home')}</Link>
+                    <span className="rtl-flip">/</span>
+                    <Link to="/eyeglasses" className="hover:text-off-white transition-colors duration-300">{t('product_detail.shop')}</Link>
+                    <span className="rtl-flip">/</span>
                     <span className="text-off-white">{product.name}</span>
                 </div>
             </div>
@@ -72,7 +71,7 @@ export default function ProductDetail() {
             <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-10 md:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
                     {/* Left: Gallery */}
-                    <div>
+                    <div className={language === 'ar' ? 'lg:order-last' : ''}>
                         <ImageGallery images={product.images} name={product.name} />
                     </div>
 
@@ -81,14 +80,14 @@ export default function ProductDetail() {
                         {/* Tags */}
                         <div className="flex gap-2 mb-4">
                             <span className="font-mono text-[10px] tracking-widest uppercase bg-surface-2 text-muted px-2.5 py-1">
-                                {product.category}
+                                {product.gender || product.category}
                             </span>
                             <span className="font-mono text-[10px] tracking-widest uppercase bg-surface-2 text-muted px-2.5 py-1">
                                 {product.frameShape}
                             </span>
                             {product.isNew && (
                                 <span className="font-mono text-[10px] tracking-widest uppercase bg-accent text-black px-2.5 py-1">
-                                    New
+                                    {language === 'ar' ? 'جديد' : 'New'}
                                 </span>
                             )}
                         </div>
@@ -96,13 +95,13 @@ export default function ProductDetail() {
                         {/* Name + Price */}
                         <h1 className="font-serif text-4xl md:text-5xl text-off-white leading-tight mb-2">{product.name}</h1>
                         <div className="flex items-center gap-3 mb-6">
-                            <p className="font-mono text-2xl text-accent">${product.price}</p>
+                            <p className="font-mono text-2xl text-accent">{language === 'ar' ? `ر.س ${product.price}` : `$${product.price}`}</p>
                             {product.originalPrice && (
-                                <p className="font-mono text-base text-muted line-through">${product.originalPrice}</p>
+                                <p className="font-mono text-base text-muted line-through">{language === 'ar' ? `ر.س ${product.originalPrice}` : `$${product.originalPrice}`}</p>
                             )}
                             {product.originalPrice && (
                                 <span className="font-mono text-[10px] tracking-widest uppercase bg-accent/10 text-accent px-2 py-0.5">
-                                    Save ${product.originalPrice - product.price}
+                                    {t('product_detail.save')} {language === 'ar' ? `ر.س ${product.originalPrice - product.price}` : `$${product.originalPrice - product.price}`}
                                 </span>
                             )}
                         </div>
@@ -112,7 +111,7 @@ export default function ProductDetail() {
                         {/* Color selection */}
                         <div className="mb-6">
                             <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted mb-3">
-                                Frame Color — <span className="text-off-white">{selectedColor}</span>
+                                {t('product_detail.frame_color')} — <span className="text-off-white">{selectedColor}</span>
                             </p>
                             <div className="flex gap-2.5">
                                 {product.colors.map((color) => (
@@ -120,8 +119,8 @@ export default function ProductDetail() {
                                         key={color}
                                         onClick={() => setSelectedColor(color)}
                                         className={`w-8 h-8 rounded-full border-2 transition-all duration-300 ${selectedColor === color
-                                                ? 'border-accent scale-110'
-                                                : 'border-white/20 hover:border-white/50'
+                                            ? 'border-accent scale-110'
+                                            : 'border-white/20 hover:border-white/50'
                                             }`}
                                         style={{ backgroundColor: color }}
                                         aria-label={`Select color ${color}`}
@@ -131,17 +130,17 @@ export default function ProductDetail() {
                         </div>
 
                         {/* Size guide link */}
-                        <button className="text-left font-mono text-[10px] tracking-widest uppercase text-accent underline underline-offset-4 mb-6 hover:text-accent-dark transition-colors duration-300">
-                            View Size Guide
+                        <button className={`text-left font-mono text-[10px] tracking-widest uppercase text-accent underline underline-offset-4 mb-6 hover:text-accent-dark transition-colors duration-300 w-fit ${language === 'ar' && 'text-right'}`}>
+                            {t('product_detail.view_size_guide')}
                         </button>
 
                         {/* Quantity */}
                         <div className="mb-6">
-                            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted mb-3">Quantity</p>
+                            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted mb-3">{t('product_detail.quantity')}</p>
                             <div className="flex items-center border border-white/[0.08] w-fit">
                                 <button
                                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                                    className="w-12 h-12 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-xl border-r border-white/[0.08]"
+                                    className={`w-12 h-12 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-xl border-white/[0.08] ${language === 'ar' ? 'border-l' : 'border-r'}`}
                                     aria-label="Decrease quantity"
                                 >
                                     −
@@ -149,7 +148,7 @@ export default function ProductDetail() {
                                 <span className="w-12 text-center font-mono text-sm text-off-white">{quantity}</span>
                                 <button
                                     onClick={() => setQuantity((q) => q + 1)}
-                                    className="w-12 h-12 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-xl border-l border-white/[0.08]"
+                                    className={`w-12 h-12 flex items-center justify-center text-muted hover:text-off-white transition-colors duration-300 text-xl border-white/[0.08] ${language === 'ar' ? 'border-r' : 'border-l'}`}
                                     aria-label="Increase quantity"
                                 >
                                     +
@@ -163,39 +162,35 @@ export default function ProductDetail() {
                                 onClick={handleAddToCart}
                                 disabled={!product.inStock}
                                 className={`w-full py-4 font-mono text-sm tracking-[0.2em] uppercase transition-all duration-400 flex items-center justify-center gap-2 ${product.inStock
-                                        ? addedToCart
-                                            ? 'bg-green-600 text-white'
-                                            : 'bg-accent text-black hover:bg-accent-dark'
-                                        : 'bg-surface-2 text-muted cursor-not-allowed'
+                                    ? 'bg-accent text-black hover:bg-accent-dark'
+                                    : 'bg-surface-2 text-muted cursor-not-allowed'
                                     }`}
                             >
                                 {!product.inStock
-                                    ? 'Sold Out'
-                                    : addedToCart
-                                        ? '✓ Added to Cart'
-                                        : 'Add to Cart'}
+                                    ? t('product.sold_out')
+                                    : t('product.add_to_cart')}
                             </button>
                             <button
                                 onClick={() => toggleWishlist(product)}
                                 className={`w-full py-4 font-mono text-sm tracking-[0.2em] uppercase border transition-all duration-400 flex items-center justify-center gap-2 ${isWishlisted(product.id)
-                                        ? 'border-accent text-accent'
-                                        : 'border-white/[0.08] text-muted hover:border-accent/50 hover:text-accent'
+                                    ? 'border-accent text-accent'
+                                    : 'border-white/[0.08] text-muted hover:border-accent/50 hover:text-accent'
                                     }`}
                             >
                                 <svg width="16" height="16" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                                 </svg>
-                                {isWishlisted(product.id) ? 'Wishlisted' : 'Add to Wishlist'}
+                                {isWishlisted(product.id) ? t('product_detail.wishlisted') : t('product_detail.add_wishlist')}
                             </button>
                         </div>
 
                         {/* Trust signals */}
                         <div className="mt-8 pt-6 border-t border-white/[0.06] grid grid-cols-2 gap-4">
                             {[
-                                { icon: '🚚', text: 'Free shipping over $400' },
-                                { icon: '♻️', text: '30-day returns' },
-                                { icon: '🛡️', text: 'Lifetime guarantee' },
-                                { icon: '✋', text: 'Handcrafted quality' },
+                                { icon: '🚚', text: t('product_detail.free_shipping') },
+                                { icon: '♻️', text: t('product_detail.thirty_day_returns') },
+                                { icon: '🛡️', text: t('product_detail.lifetime_guarantee') },
+                                { icon: '✋', text: t('product_detail.handcrafted_quality') },
                             ].map((item) => (
                                 <div key={item.text} className="flex items-center gap-2">
                                     <span>{item.icon}</span>
@@ -208,14 +203,14 @@ export default function ProductDetail() {
 
                 {/* Tabs */}
                 <div className="mt-16 md:mt-24">
-                    <div className="flex border-b border-white/[0.06]">
+                    <div className="flex border-b border-white/[0.06] overflow-x-auto scrollbar-hide">
                         {tabs.map((tab, i) => (
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(i)}
-                                className={`font-mono text-xs tracking-widest uppercase px-6 py-4 transition-all duration-300 border-b-2 -mb-px ${activeTab === i
-                                        ? 'border-accent text-accent'
-                                        : 'border-transparent text-muted hover:text-off-white'
+                                className={`font-mono text-xs tracking-widest uppercase px-6 py-4 transition-all duration-300 border-b-2 -mb-px whitespace-nowrap ${activeTab === i
+                                    ? 'border-accent text-accent'
+                                    : 'border-transparent text-muted hover:text-off-white'
                                     }`}
                             >
                                 {tab}
@@ -231,8 +226,8 @@ export default function ProductDetail() {
                 {related.length > 0 && (
                     <div className="mt-16 md:mt-24">
                         <div className="mb-10">
-                            <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-accent mb-2">Explore More</p>
-                            <h2 className="font-serif text-3xl md:text-4xl text-off-white">You may also like</h2>
+                            <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-accent mb-2">{t('product_detail.explore_more')}</p>
+                            <h2 className="font-serif text-3xl md:text-4xl text-off-white">{t('product_detail.you_may_also_like')}</h2>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.04]">
                             {related.map((p) => (

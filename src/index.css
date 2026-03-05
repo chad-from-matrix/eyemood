@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Noto+Serif+Arabic:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -40,35 +40,7 @@
   --theme-overlay: rgba(12, 12, 11, 0.72);
 }
 
-/* --- Light Mode --- */
-[data-theme="light"] {
-  --tw-black: 250 248 244;
-  /* #FAF8F4 — warm ivory background */
-  --tw-surface: 242 239 233;
-  /* #F2EFE9 — card backgrounds */
-  --tw-surface-2: 237 234 227;
-  /* #EDEAE3 — input backgrounds */
-  --tw-off-white: 26 24 20;
-  /* #1A1814 — near-black primary text */
-  --tw-muted: 92 87 79;
-  /* #5C574F — warm brown-grey muted text */
-  --tw-accent: 184 146 42;
-  /* #B8922A — deeper gold on light bg */
-  --tw-accent-dark: 154 120 32;
-  /* #9A7820 — darker gold hover */
 
-  /* Semantic aliases */
-  --theme-bg: #FAF8F4;
-  --theme-surface: #F2EFE9;
-  --theme-text: #1A1814;
-  --theme-muted: #5C574F;
-  --theme-accent: #B8922A;
-  --theme-border: rgba(26, 24, 20, 0.10);
-  --theme-border-light: rgba(26, 24, 20, 0.08);
-  --theme-shadow: rgba(26, 24, 20, 0.08);
-  --theme-navbar-bg: rgba(250, 248, 244, 0.92);
-  --theme-overlay: rgba(26, 24, 20, 0.50);
-}
 
 /* ============================================================
    SMOOTH THEME TRANSITION
@@ -82,14 +54,7 @@ header,
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 
-/* ============================================================
-   BORDER COLOR FIX FOR LIGHT MODE
-   border-white/* classes are Tailwind built-ins (always white).
-   In light mode, override these to dark hairlines instead.
-   ============================================================ */
-[data-theme="light"] [class*="border-white"] {
-  border-color: var(--theme-border) !important;
-}
+
 
 /* ============================================================
    ALWAYS-DARK OVERLAYS
@@ -108,78 +73,15 @@ header,
   background-color: #1A1814 !important;
 }
 
-[data-theme="light"] .footer-always-dark {
-  background-color: #1A1814 !important;
-}
 
-/* Keep all text inside footer readable on dark background */
-[data-theme="light"] .footer-always-dark *:not(.text-accent):not(.text-off-white) {
-  --tw-off-white: 240 237 230;
-  --tw-muted: 136 136 128;
-  --tw-accent: 200 169 110;
-}
 
-[data-theme="light"] .footer-always-dark p,
-[data-theme="light"] .footer-always-dark span,
-[data-theme="light"] .footer-always-dark a,
-[data-theme="light"] .footer-always-dark h4 {
-  color: #888880;
-}
 
-[data-theme="light"] .footer-always-dark a:hover {
-  color: #F0EDE6 !important;
-}
-
-[data-theme="light"] .footer-always-dark .text-off-white {
-  color: #F0EDE6 !important;
-}
-
-[data-theme="light"] .footer-always-dark .text-accent {
-  color: #C8A96E !important;
-}
-
-[data-theme="light"] .footer-always-dark [class*="border-white"] {
-  border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-[data-theme="light"] .footer-always-dark input {
-  background-color: #222220 !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-  color: #F0EDE6 !important;
-}
-
-[data-theme="light"] .footer-always-dark button {
-  background-color: #C8A96E !important;
-  color: #0C0C0B !important;
-}
-
-/* ============================================================
-   HERO SECTION — LIGHT MODE OVERLAY ADJUSTMENT
-   In light mode, use a warmer left-biased gradient to keep
-   the editorial headline readable over the photo.
-   ============================================================ */
-[data-theme="light"] .hero-gradient-overlay {
-  background: linear-gradient(to right,
-      rgba(250, 248, 244, 0.88) 30%,
-      rgba(250, 248, 244, 0.50) 60%,
-      rgba(250, 248, 244, 0.15) 100%);
-}
 
 [data-theme="dark"] .hero-gradient-overlay {
   background: linear-gradient(to right, rgba(12, 12, 11, 0.85) 0%, rgba(12, 12, 11, 0) 100%);
 }
 
-/* ============================================================
-   PRODUCT CARD — LIGHT MODE SHADOW
-   Cards get a soft warm shadow lift in light mode
-   ============================================================ */
-[data-theme="light"] .product-card {
-  box-shadow: 0 2px 16px rgba(26, 24, 20, 0.06);
-}
 
-[data-theme="light"] .product-card:hover {
-  box-shadow: 0 8px 32px rgba(26, 24, 20, 0.12);
-}
 
 /* ============================================================
    CUSTOM SCROLLBAR — update to match theme
@@ -347,217 +249,93 @@ body.cursor-hover #cursor-ring {
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-/* Theme toggle pill */
-.theme-pill {
-  position: relative;
-  width: 52px;
-  height: 28px;
-  border-radius: 14px;
-  cursor: pointer;
-  transition: background 0.35s ease, box-shadow 0.35s ease;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+/* ============================================================
+   RTL & ARABIC TYPOGRAPHY / LAYOUT
+   ============================================================ */
+html[dir="rtl"] body {
+  font-family: 'Tajawal', system-ui, sans-serif !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0 !important;
 }
 
-.theme-pill:hover {
-  box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.2);
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] .font-serif,
+html[dir="rtl"] .font-display,
+html[dir="rtl"] .font-display-sm {
+  font-family: 'Noto Serif Arabic', serif !important;
+  letter-spacing: 0 !important;
 }
 
-[data-theme="light"] .theme-pill:hover {
-  box-shadow: 0 0 0 3px rgba(184, 146, 42, 0.2);
+/* Remove tracking (letter-spacing) globally in Arabic mode */
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
 }
 
-.theme-pill-track {
-  width: 100%;
-  height: 100%;
-  border-radius: 14px;
-  transition: background 0.35s ease;
+/* Utility to flip arrows in RTL */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+  display: inline-block;
 }
 
-.theme-pill-circle {
-  position: absolute;
-  top: 4px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s ease;
+/* Inputs and forms right-aligned in Arabic */
+html[dir="rtl"] input,
+html[dir="rtl"] textarea {
+  text-align: right;
+  direction: rtl;
+}
+
+html[dir="ltr"] input,
+html[dir="ltr"] textarea {
+  text-align: left;
+  direction: ltr;
+}
+
+/* Specific text reverse cases */
+html[dir="rtl"] .rtl-flip-text {
+  direction: rtl;
+  text-align: right;
 }
 
 /* ============================================================
-   LIGHT MODE — DIRECT TAILWIND CLASS OVERRIDES
-   These ensure every Tailwind color utility re-maps correctly
-   in light mode, regardless of CSS variable support at build time.
+   MOBILE RESPONSIVE OVERRIDES (< 768px)
    ============================================================ */
+@media (max-width: 767px) {
 
-/* --- Backgrounds --- */
-[data-theme="light"] .bg-black {
-  background-color: #FAF8F4 !important;
+  /* Compact navbar on mobile */
+  header nav {
+    height: 56px !important;
+  }
+
+  /* Reduce custom cursor size on mobile / hide it */
+  #cursor-dot,
+  #cursor-ring {
+    display: none !important;
+  }
+
+  body {
+    cursor: auto;
+  }
 }
 
-[data-theme="light"] .bg-surface {
-  background-color: #F2EFE9 !important;
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-[data-theme="light"] .bg-surface-2 {
-  background-color: #EDEAE3 !important;
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-[data-theme="light"] .bg-accent {
-  background-color: #B8922A !important;
-}
-
-[data-theme="light"] .bg-accent-dark {
-  background-color: #9A7820 !important;
-}
-
-[data-theme="light"] .bg-accent\/10 {
-  background-color: rgba(184, 146, 42, 0.1) !important;
-}
-
-/* bg-black with opacity: re-map the partially transparent cases */
-[data-theme="light"] .bg-black\/60 {
-  background-color: rgba(250, 248, 244, 0.6) !important;
-}
-
-[data-theme="light"] .bg-black\/70 {
-  background-color: rgba(26, 24, 20, 0.45) !important;
-}
-
-[data-theme="light"] .bg-black\/80 {
-  background-color: rgba(250, 248, 244, 0.8) !important;
-}
-
-[data-theme="light"] .bg-black\/90 {
-  background-color: rgba(250, 248, 244, 0.9) !important;
-}
-
-[data-theme="light"] .bg-black\/95 {
-  background-color: rgba(250, 248, 244, 0.95) !important;
-}
-
-/* Hover background states */
-[data-theme="light"] .hover\:bg-accent-dark:hover {
-  background-color: #9A7820 !important;
-}
-
-[data-theme="light"] .hover\:bg-accent:hover {
-  background-color: #B8922A !important;
-}
-
-/* --- Text Colors --- */
-[data-theme="light"] .text-off-white {
-  color: #1A1814 !important;
-}
-
-[data-theme="light"] .text-muted {
-  color: #5C574F !important;
-}
-
-[data-theme="light"] .text-accent {
-  color: #B8922A !important;
-}
-
-[data-theme="light"] .text-black {
-  color: #FAF8F4 !important;
-}
-
-/* Muted with opacity */
-[data-theme="light"] .text-muted\/60 {
-  color: rgba(92, 87, 79, 0.6) !important;
-}
-
-[data-theme="light"] .text-muted\/40 {
-  color: rgba(92, 87, 79, 0.4) !important;
-}
-
-[data-theme="light"] .text-off-white\/60 {
-  color: rgba(26, 24, 20, 0.6) !important;
-}
-
-/* Hover text */
-[data-theme="light"] .hover\:text-off-white:hover {
-  color: #1A1814 !important;
-}
-
-[data-theme="light"] .hover\:text-accent:hover {
-  color: #B8922A !important;
-}
-
-/* --- Border Colors --- */
-[data-theme="light"] .border-accent {
-  border-color: #B8922A !important;
-}
-
-[data-theme="light"] .border-accent\/30 {
-  border-color: rgba(184, 146, 42, 0.3) !important;
-}
-
-[data-theme="light"] .border-accent\/50 {
-  border-color: rgba(184, 146, 42, 0.5) !important;
-}
-
-[data-theme="light"] .hover\:border-accent\/50:hover {
-  border-color: rgba(184, 146, 42, 0.5) !important;
-}
-
-/* --- Placeholder Colors --- */
-[data-theme="light"] .placeholder-muted\/40::placeholder {
-  color: rgba(92, 87, 79, 0.4) !important;
-}
-
-[data-theme="light"] .placeholder-muted\/50::placeholder {
-  color: rgba(92, 87, 79, 0.5) !important;
-}
-
-[data-theme="light"] .placeholder-muted\/30::placeholder {
-  color: rgba(92, 87, 79, 0.3) !important;
-}
-
-/* --- Focus Ring --- */
-[data-theme="light"] .focus\:border-accent\/50:focus {
-  border-color: rgba(184, 146, 42, 0.5) !important;
-}
-
-/* --- accent/10 background badge --- */
-[data-theme="light"] .bg-accent\/10 {
-  background-color: rgba(184, 146, 42, 0.12) !important;
-}
-
-/* --- Product Card "Add to Cart" ghost button inverted for light mode --- */
-[data-theme="light"] .product-card [class*="border-white"] {
-  border-color: rgba(26, 24, 20, 0.15) !important;
-}
-
-/* Gradient overlays in sections — re-target from-black etc */
-[data-theme="light"] .from-black {
-  --tw-gradient-from: #FAF8F4;
-}
-
-[data-theme="light"] .via-black\/60 {
-  --tw-gradient-stops: var(--tw-gradient-from), rgba(250, 248, 244, 0.6), var(--tw-gradient-to);
-}
-
-[data-theme="light"] .via-black\/50 {
-  --tw-gradient-stops: var(--tw-gradient-from), rgba(250, 248, 244, 0.5), var(--tw-gradient-to);
-}
-
-/* Select elements pick up surface bg */
-[data-theme="light"] select {
-  background-color: #F2EFE9 !important;
-  color: #5C574F !important;
-}
-
-[data-theme="light"] select option {
-  background-color: #F2EFE9;
-  color: #1A1814;
-}
-
-/* Cart pill on navbar badge */
-[data-theme="light"] .bg-accent.text-black {
-  background-color: #B8922A !important;
-  color: #FAF8F4 !important;
+/* Line clamp utility */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }

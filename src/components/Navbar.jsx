@@ -1,72 +1,56 @@
-import { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 import CartDrawer from './CartDrawer';
 
-const navLinks = [
-    { path: '/shop', label: 'Shop' },
-    { path: '/shop?collection=new', label: 'Collections' },
-    { path: '/about', label: 'About' },
-];
-
-// Pill-shaped theme toggle — 52×28px, moon in dark / sun in light
-function ThemeToggle() {
-    const { theme, toggleTheme } = useTheme();
-    const isLight = theme === 'light';
+const LOGO_URL = 'https://res.cloudinary.com/duik3dpki/image/upload/v1772659441/153799-removebg-preview_rq7pz3.png';
+function LanguageToggle() {
+    const { language, toggleLanguage } = useLanguage();
+    const isEn = language === 'en';
 
     return (
         <button
-            onClick={toggleTheme}
-            className="theme-pill focus:outline-none"
-            aria-label={`Switch to ${isLight ? 'dark' : 'light'} mode`}
-            title={`Switch to ${isLight ? 'dark' : 'light'} mode`}
+            onClick={toggleLanguage}
+            className="flex items-center rounded-full bg-surface-2 p-1 border border-border-light transition-colors duration-300"
+            aria-label="Toggle language"
         >
-            {/* Track */}
             <span
-                className="theme-pill-track"
-                style={{ background: isLight ? '#E8E4DC' : '#2A2A26' }}
-            />
-            {/* Sliding circle */}
-            <span
-                className="theme-pill-circle"
-                style={{
-                    left: isLight ? '28px' : '4px',
-                    background: isLight ? '#B8922A' : '#C8A96E',
-                }}
+                className={`text-[10px] font-mono px-2 py-0.5 rounded-full transition-colors duration-300 ${isEn ? 'bg-accent text-black font-bold' : 'text-muted'}`}
             >
-                {isLight ? (
-                    /* Sun icon */
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FAF8F4" strokeWidth="2.5" strokeLinecap="round">
-                        <circle cx="12" cy="12" r="4" fill="#FAF8F4" stroke="none" />
-                        <line x1="12" y1="2" x2="12" y2="5" />
-                        <line x1="12" y1="19" x2="12" y2="22" />
-                        <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" />
-                        <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" />
-                        <line x1="2" y1="12" x2="5" y2="12" />
-                        <line x1="19" y1="12" x2="22" y2="12" />
-                        <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" />
-                        <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" />
-                    </svg>
-                ) : (
-                    /* Crescent moon icon */
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="#0C0C0B">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                )}
+                EN
+            </span>
+            <span
+                className={`text-[10px] px-2 py-0.5 rounded-full transition-colors duration-300 ${!isEn ? 'bg-accent text-black font-bold' : 'text-muted'}`}
+                style={{ fontFamily: "'Tajawal', sans-serif", fontSize: '10px' }}
+            >
+                عربي
             </span>
         </button>
     );
 }
 
+const navLinks = [
+    { path: '/eyeglasses', labelKey: 'nav.eyeglasses' },
+    { path: '/sunglasses', labelKey: 'nav.sunglasses' },
+    { path: '/accessories', labelKey: 'nav.accessories' },
+    { path: '/about', labelKey: 'nav.about' },
+];
+
 export default function Navbar({ onSearchToggle }) {
+    const { t, language } = useLanguage();
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [cartOpen, setCartOpen] = useState(false);
+    const [accountDropdown, setAccountDropdown] = useState(false);
     const { itemCount } = useCart();
     const { wishlistCount } = useWishlist();
+    const { user, openAuthModal, logout, isAdmin } = useAuth();
     const location = useLocation();
+    const navigate = useNavigate();
+    const dropdownRef = useRef(null);
 
     useEffect(() => {
         setMobileOpen(false);
@@ -83,13 +67,24 @@ export default function Navbar({ onSearchToggle }) {
         return () => { document.body.style.overflow = ''; };
     }, [mobileOpen]);
 
+    // Close dropdown on click outside
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+                setAccountDropdown(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
     return (
         <>
             {/* Main Navbar */}
             <header
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-                        ? 'backdrop-blur-md border-b'
-                        : 'bg-transparent'
+                    ? 'backdrop-blur-md border-b'
+                    : 'bg-transparent'
                     }`}
                 style={scrolled ? {
                     backgroundColor: 'var(--theme-navbar-bg)',
@@ -97,9 +92,43 @@ export default function Navbar({ onSearchToggle }) {
                 } : {}}
             >
                 <nav className="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
-                    {/* Logo */}
-                    <Link to="/" className="font-serif text-xl md:text-2xl tracking-[0.2em] text-off-white font-light">
-                        EYEMOOD
+                    {/* Logo Lockup */}
+                    <Link to="/" className={`flex items-center gap-2.5 ${language === 'ar' ? 'flex-row-reverse' : ''}`}>
+                        <img
+                            src={LOGO_URL}
+                            alt="EYEMOOD"
+                            className="h-[7rem] w-auto"
+                        />
+                        <div className={`flex flex-col ${language === 'ar' ? 'items-end' : 'items-start'}`} style={{ position: 'relative' }}>
+                            <span
+                                className="leading-none"
+                                style={{
+                                    fontFamily: language === 'ar' ? "'Tajawal', sans-serif" : "'Cormorant Garamond', serif",
+                                    fontWeight: 700,
+                                    fontSize: 'clamp(17px, 2.5vw, 22px)',
+                                    letterSpacing: language === 'ar' ? '0' : '0.2em',
+                                    color: '#F0EDE6',
+                                    direction: language === 'ar' ? 'rtl' : 'ltr',
+                                }}
+                            >
+                                {language === 'ar' ? 'مزاج العين' : 'EYEMOOD'}
+                            </span>
+                            <span
+                                className="leading-none"
+                                style={{
+                                    fontFamily: language === 'ar' ? "'Tajawal', sans-serif" : "'Dancing Script', cursive",
+                                    fontWeight: language === 'ar' ? 400 : 500,
+                                    fontSize: 'clamp(16px, 2vw, 22px)',
+                                    color: '#C8A96E',
+                                    direction: language === 'ar' ? 'rtl' : 'ltr',
+                                    marginTop: '3px',
+                                    paddingLeft: language === 'ar' ? '0' : '52%',
+                                    paddingRight: language === 'ar' ? '30%' : '0',
+                                }}
+                            >
+                                {language === 'ar' ? 'للبصريات' : 'Optical'}
+                            </span>
+                        </div>
                     </Link>
 
                     {/* Desktop Nav Links */}
@@ -113,7 +142,7 @@ export default function Navbar({ onSearchToggle }) {
                                         }`
                                     }
                                 >
-                                    {link.label}
+                                    {t(link.labelKey)}
                                     <span className="absolute bottom-[-2px] left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
                                 </NavLink>
                             </li>
@@ -134,8 +163,8 @@ export default function Navbar({ onSearchToggle }) {
                             </svg>
                         </button>
 
-                        {/* Theme Toggle Pill */}
-                        <ThemeToggle />
+                        {/* Language Toggle */}
+                        <LanguageToggle />
 
                         {/* Wishlist */}
                         <Link to="/shop" className="relative text-muted hover:text-off-white transition-colors duration-300" aria-label="Wishlist">
@@ -167,6 +196,63 @@ export default function Navbar({ onSearchToggle }) {
                             )}
                         </button>
 
+                        {/* Account */}
+                        <div className="relative" ref={dropdownRef}>
+                            <button
+                                onClick={() => {
+                                    if (user) {
+                                        setAccountDropdown(!accountDropdown);
+                                    } else {
+                                        openAuthModal('login');
+                                    }
+                                }}
+                                className="text-muted hover:text-off-white transition-colors duration-300"
+                                aria-label="Account"
+                            >
+                                {user ? (
+                                    user.photoURL ? (
+                                        <img src={user.photoURL} alt="" className="w-6 h-6 rounded-full object-cover border border-accent/30" />
+                                    ) : (
+                                        <div className="w-6 h-6 rounded-full bg-accent text-black flex items-center justify-center text-[10px] font-bold font-mono">
+                                            {(user.displayName || user.email || 'U')[0].toUpperCase()}
+                                        </div>
+                                    )
+                                ) : (
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                )}
+                            </button>
+
+                            {/* Account Dropdown */}
+                            {accountDropdown && user && (
+                                <div
+                                    className="absolute top-full mt-2 bg-[#111] border border-white/[0.06] shadow-2xl py-2 z-50"
+                                    style={{
+                                        [language === 'ar' ? 'left' : 'right']: 0,
+                                        minWidth: '200px',
+                                        borderRadius: '4px',
+                                    }}
+                                >
+                                    <div className="px-4 py-3 border-b border-white/[0.06]">
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                            <p className="font-sans text-sm text-off-white truncate">{user.displayName || user.email}</p>
+                                            {isAdmin && <span style={{ fontSize: '8px', fontFamily: 'var(--font-mono)', padding: '1px 5px', background: 'rgba(201,169,110,0.15)', color: '#C9A96E', borderRadius: '3px', letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 600 }}>Admin</span>}
+                                        </div>
+                                        <p className="font-mono text-[10px] text-muted/60 truncate">{user.email}</p>
+                                    </div>
+                                    {isAdmin && <button onClick={() => { setAccountDropdown(false); navigate('/admin'); }} className="w-full text-start px-4 py-2.5 font-mono text-xs tracking-wider text-accent hover:text-off-white hover:bg-white/[0.03] transition-colors" style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>◈ {t('admin.admin_panel')}</button>}
+                                    <button onClick={() => { setAccountDropdown(false); navigate('/account'); }} className="w-full text-start px-4 py-2.5 font-mono text-xs tracking-wider text-muted hover:text-off-white hover:bg-white/[0.03] transition-colors">{t('auth.my_account')}</button>
+                                    <button onClick={() => { setAccountDropdown(false); navigate('/account'); }} className="w-full text-start px-4 py-2.5 font-mono text-xs tracking-wider text-muted hover:text-off-white hover:bg-white/[0.03] transition-colors">{t('auth.my_orders')}</button>
+                                    <button onClick={() => { setAccountDropdown(false); navigate('/account'); }} className="w-full text-start px-4 py-2.5 font-mono text-xs tracking-wider text-muted hover:text-off-white hover:bg-white/[0.03] transition-colors">{t('auth.wishlist_title')}</button>
+                                    <div className="border-t border-white/[0.06] mt-1 pt-1">
+                                        <button onClick={() => { setAccountDropdown(false); logout(); }} className="w-full text-start px-4 py-2.5 font-mono text-xs tracking-wider text-red-400/60 hover:text-red-400 hover:bg-white/[0.03] transition-colors">{t('auth.logout')}</button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
                         {/* Mobile Hamburger */}
                         <button
                             onClick={() => setMobileOpen(true)}
@@ -197,9 +283,9 @@ export default function Navbar({ onSearchToggle }) {
                     </svg>
                 </button>
 
-                {/* Theme toggle inside mobile menu */}
-                <div className="absolute top-6 left-6">
-                    <ThemeToggle />
+                {/* Language Toggle inside mobile menu */}
+                <div className={`absolute top-6 ${language === 'ar' ? 'right-6' : 'left-6'} rtl-flip`}>
+                    <LanguageToggle />
                 </div>
 
                 <Link to="/" className="font-serif text-2xl tracking-[0.2em] text-off-white mb-12 font-light">
@@ -222,7 +308,7 @@ export default function Navbar({ onSearchToggle }) {
                                 transition: 'opacity 0.5s ease, transform 0.5s ease',
                             }}
                         >
-                            {link.label}
+                            {t(link.labelKey)}
                         </NavLink>
                     ))}
                 </nav>

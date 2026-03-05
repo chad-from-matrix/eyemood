@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { categories, frameShapes, lensTypes } from '../data/products';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function FilterSidebar({ filters, onChange }) {
+    const { t, language } = useLanguage();
     const [priceRange, setPriceRange] = useState(filters.maxPrice || 500);
 
     const toggleFilter = (type, value) => {
@@ -21,23 +23,23 @@ export default function FilterSidebar({ filters, onChange }) {
     const isActive = (type, value) => (filters[type] || []).includes(value);
 
     return (
-        <aside className="w-full lg:w-[240px] shrink-0 space-y-8">
+        <aside className="w-full space-y-8">
             {/* Header */}
             <div className="border-b border-white/[0.06] pb-4">
-                <h2 className="font-mono text-xs tracking-[0.2em] text-muted uppercase">Filter</h2>
+                <h2 className="font-mono text-xs tracking-[0.2em] text-muted uppercase">{t('shop.filters')}</h2>
             </div>
 
             {/* Category */}
             <div>
-                <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">Category</h3>
+                <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">{t('shop.category')}</h3>
                 <div className="space-y-2">
                     {categories.map((cat) => (
                         <button
                             key={cat}
                             onClick={() => toggleFilter('category', cat)}
-                            className={`block w-full text-left font-sans text-sm transition-colors duration-300 py-1 px-3 border-l ${isActive('category', cat)
-                                    ? 'text-accent border-accent'
-                                    : 'text-muted border-transparent hover:text-off-white hover:border-white/20'
+                            className={`block w-full text-[13px] font-sans transition-colors duration-300 py-1.5 px-3 border-l-2 ${language === 'ar' ? 'text-right border-r-2 border-l-0' : 'text-left'} ${isActive('category', cat)
+                                ? 'text-accent border-accent'
+                                : 'text-muted border-transparent hover:text-off-white hover:border-white/20'
                                 }`}
                         >
                             {cat}
@@ -48,15 +50,15 @@ export default function FilterSidebar({ filters, onChange }) {
 
             {/* Frame Shape */}
             <div>
-                <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">Frame Shape</h3>
+                <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">{t('shop.frame_shape')}</h3>
                 <div className="space-y-2">
                     {frameShapes.map((shape) => (
                         <button
                             key={shape}
                             onClick={() => toggleFilter('frameShape', shape)}
-                            className={`block w-full text-left font-sans text-sm transition-colors duration-300 py-1 px-3 border-l ${isActive('frameShape', shape)
-                                    ? 'text-accent border-accent'
-                                    : 'text-muted border-transparent hover:text-off-white hover:border-white/20'
+                            className={`block w-full text-[13px] font-sans transition-colors duration-300 py-1.5 px-3 border-l-2 ${language === 'ar' ? 'text-right border-r-2 border-l-0' : 'text-left'} ${isActive('frameShape', shape)
+                                ? 'text-accent border-accent'
+                                : 'text-muted border-transparent hover:text-off-white hover:border-white/20'
                                 }`}
                         >
                             {shape}
@@ -67,15 +69,15 @@ export default function FilterSidebar({ filters, onChange }) {
 
             {/* Lens Type */}
             <div>
-                <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">Lens Type</h3>
+                <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">{t('shop.lens_type')}</h3>
                 <div className="space-y-2">
                     {lensTypes.map((lens) => (
                         <button
                             key={lens}
                             onClick={() => toggleFilter('lensType', lens)}
-                            className={`block w-full text-left font-sans text-sm transition-colors duration-300 py-1 px-3 border-l ${isActive('lensType', lens)
-                                    ? 'text-accent border-accent'
-                                    : 'text-muted border-transparent hover:text-off-white hover:border-white/20'
+                            className={`block w-full text-[13px] font-sans transition-colors duration-300 py-1.5 px-3 border-l-2 ${language === 'ar' ? 'text-right border-r-2 border-l-0' : 'text-left'} ${isActive('lensType', lens)
+                                ? 'text-accent border-accent'
+                                : 'text-muted border-transparent hover:text-off-white hover:border-white/20'
                                 }`}
                         >
                             {lens}
@@ -87,7 +89,7 @@ export default function FilterSidebar({ filters, onChange }) {
             {/* Price Range */}
             <div>
                 <h3 className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase mb-4">
-                    Price Range — <span className="text-accent">${priceRange}</span>
+                    {t('shop.price_range')} — <span className="text-accent">{language === 'ar' ? `ر.س ${priceRange}` : `$${priceRange}`}</span>
                 </h3>
                 <input
                     type="range"
@@ -100,8 +102,8 @@ export default function FilterSidebar({ filters, onChange }) {
                     aria-label="Max price"
                 />
                 <div className="flex justify-between font-mono text-[10px] text-muted mt-1">
-                    <span>$100</span>
-                    <span>$500</span>
+                    <span>{language === 'ar' ? `ر.س 100` : `$100`}</span>
+                    <span>{language === 'ar' ? `ر.س 500` : `$500`}</span>
                 </div>
             </div>
 
@@ -111,9 +113,9 @@ export default function FilterSidebar({ filters, onChange }) {
                     onChange({ category: [], frameShape: [], lensType: [], maxPrice: 500 });
                     setPriceRange(500);
                 }}
-                className="font-mono text-xs tracking-widest uppercase text-muted hover:text-off-white transition-colors duration-300 border border-white/[0.08] px-4 py-2 w-full"
+                className="font-mono text-xs tracking-widest uppercase text-muted hover:text-off-white transition-colors duration-300 border border-white/[0.08] px-4 py-2 w-full mt-4"
             >
-                Clear All
+                {t('shop.clear_all')}
             </button>
         </aside>
     );
