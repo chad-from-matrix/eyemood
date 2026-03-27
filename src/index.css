@@ -40,6 +40,35 @@
   --theme-overlay: rgba(12, 12, 11, 0.72);
 }
 
+/* --- Light Mode --- */
+[data-theme="light"] {
+  --tw-black: 26 24 20;
+  /* #1A1814 */
+  --tw-surface: 255 255 255;
+  /* #FFFFFF */
+  --tw-surface-2: 247 244 239;
+  /* #F7F4EF */
+  --tw-off-white: 26 24 20;
+  /* (Inverted for text consistency) #1A1814 */
+  --tw-muted: 92 87 79;
+  /* #5C574F */
+  --tw-accent: 184 146 42;
+  /* #B8922A */
+  --tw-accent-dark: 148 116 34;
+  /* #947422 */
+
+  --theme-bg: #FFFFFF;
+  --theme-surface: #F7F4EF;
+  --theme-text: #1A1814;
+  --theme-muted: #5C574F;
+  --theme-accent: #B8922A;
+  --theme-border: rgba(26, 24, 20, 0.08);
+  --theme-border-light: rgba(26, 24, 20, 0.06);
+  --theme-shadow: rgba(0, 0, 0, 0.10);
+  --theme-navbar-bg: rgba(255, 255, 255, 0.85);
+  --theme-overlay: rgba(26, 24, 20, 0.3);
+}
+
 
 
 /* ============================================================

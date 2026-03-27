@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import CartDrawer from './CartDrawer';
 
 const LOGO_URL = 'https://res.cloudinary.com/duik3dpki/image/upload/v1772659441/153799-removebg-preview_rq7pz3.png';
@@ -39,8 +40,38 @@ const navLinks = [
     { path: '/about', labelKey: 'nav.about' },
 ];
 
+function ThemeToggle() {
+    const { theme, toggleTheme } = useTheme();
+    return (
+        <button
+            onClick={toggleTheme}
+            className="text-muted hover:text-off-white transition-colors duration-300"
+            aria-label="Toggle theme"
+        >
+            {theme === 'light' ? (
+                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+            ) : (
+                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            )}
+        </button>
+    );
+}
+
 export default function Navbar({ onSearchToggle }) {
     const { t, language } = useLanguage();
+    const { theme } = useTheme();
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [cartOpen, setCartOpen] = useState(false);
@@ -82,14 +113,17 @@ export default function Navbar({ onSearchToggle }) {
         <>
             {/* Main Navbar */}
             <header
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
+                className={`fixed left-0 right-0 z-50 transition-all duration-500 ${scrolled
                     ? 'backdrop-blur-md border-b'
                     : 'bg-transparent'
                     }`}
-                style={scrolled ? {
-                    backgroundColor: 'var(--theme-navbar-bg)',
-                    borderColor: 'var(--theme-border-light)',
-                } : {}}
+                style={{
+                    ...(scrolled ? {
+                        backgroundColor: 'var(--theme-navbar-bg)',
+                        borderColor: 'var(--theme-border-light)',
+                    } : {}),
+                    top: (theme === 'light' && location.pathname === '/' ? '36px' : '0')
+                }}
             >
                 <nav className="max-w-[1440px] mx-auto px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
                     {/* Logo Lockup */}
@@ -107,7 +141,7 @@ export default function Navbar({ onSearchToggle }) {
                                     fontWeight: 700,
                                     fontSize: 'clamp(17px, 2.5vw, 22px)',
                                     letterSpacing: language === 'ar' ? '0' : '0.2em',
-                                    color: '#F0EDE6',
+                                    color: 'var(--theme-text)',
                                     direction: language === 'ar' ? 'rtl' : 'ltr',
                                 }}
                             >
@@ -162,6 +196,9 @@ export default function Navbar({ onSearchToggle }) {
                                 <path d="m21 21-4.35-4.35" />
                             </svg>
                         </button>
+
+                        {/* Theme Toggle */}
+                        <ThemeToggle />
 
                         {/* Language Toggle */}
                         <LanguageToggle />

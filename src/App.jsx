@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { LanguageProvider } from './context/LanguageContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { CartPopupProvider } from './context/CartPopupContext';
 import { AuthProvider } from './context/AuthContext';
 
@@ -34,6 +35,7 @@ function ScrollToTop() {
 
 function AppShell() {
   const location = useLocation();
+  const { theme } = useTheme();
 
   return (
     <>
@@ -44,6 +46,9 @@ function AppShell() {
       <div
         key={location.pathname}
         className="animate-fade-in"
+        style={{
+          paddingTop: (theme === 'light' && location.pathname === '/' ? '116px' : '80px')
+        }}
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
@@ -71,20 +76,22 @@ function AppShell() {
 export default function App() {
   return (
     <Router>
-      <LanguageProvider>
-        <AuthProvider>
-          <CartProvider>
-            <WishlistProvider>
-              <CartPopupProvider>
-                <Routes>
-                  <Route path="/admin/*" element={<AdminRoute><AdminLayout /></AdminRoute>} />
-                  <Route path="*" element={<AppShell />} />
-                </Routes>
-              </CartPopupProvider>
-            </WishlistProvider>
-          </CartProvider>
-        </AuthProvider>
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <CartProvider>
+              <WishlistProvider>
+                <CartPopupProvider>
+                  <Routes>
+                    <Route path="/admin/*" element={<AdminRoute><AdminLayout /></AdminRoute>} />
+                    <Route path="*" element={<AppShell />} />
+                  </Routes>
+                </CartPopupProvider>
+              </WishlistProvider>
+            </CartProvider>
+          </AuthProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </Router>
   );
 }
