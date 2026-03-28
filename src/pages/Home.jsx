@@ -64,6 +64,16 @@ const categoryCards = [
     },
 ];
 
+// Lenskart-Style Top Categories for Light Mode
+const lenskartCategories = [
+    { key: 'eyeglasses', labelKey: 'nav.eyeglasses', path: '/eyeglasses', image: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=300&q=80' },
+    { key: 'sunglasses', labelKey: 'nav.sunglasses', path: '/sunglasses', image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=300&q=80' },
+    { key: 'kids', labelKey: 'cat.kids_glasses', path: '/eyeglasses?category=kids', image: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?w=300&q=80' },
+    { key: 'accessories', labelKey: 'nav.accessories', path: '/accessories', image: 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=300&q=80' },
+    { key: 'new', labelKey: 'section.new_arrivals', path: '/eyeglasses?filter=new', image: 'https://images.unsplash.com/photo-1529271230144-e8c648ef570d?w=300&q=80', badge: 'cat.badge_new', badgeClass: 'bg-[#C8A00A] text-white px-3 py-1.5' },
+    { key: 'sale', labelKey: 'cat.sale', path: '/eyeglasses?filter=sale', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&q=80', badge: 'cat.badge_sale', badgeClass: 'bg-[#C8A00A] text-white font-bold px-3 py-1.5' },
+];
+
 // Light Mode Specific Category Cards
 const lightCategoryCards = [
     { key: 'eyeglasses', path: '/eyeglasses', titleKey: 'nav.eyeglasses', image: catEyeglasses, fallback: '#F2EFE9' },
@@ -95,11 +105,13 @@ function CountdownTimer({ targetDate }) {
     }, [targetDate]);
 
     return (
-        <div className="flex gap-4 md:gap-8 justify-center mt-6">
+        <div className="flex gap-2 md:gap-3 justify-center m-0">
             {Object.entries(timeLeft).map(([unit, value]) => (
-                <div key={unit} className="text-center">
-                    <div className="font-serif text-2xl md:text-4xl text-black">{value || '00'}</div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-muted">{unit}</div>
+                <div key={unit} className="flex flex-col items-center gap-1">
+                    <div className="w-[32px] h-[32px] md:w-[40px] md:h-[40px] bg-black/10 rounded-md flex items-center justify-center font-serif text-[14px] md:text-[18px] text-white leading-none">
+                        {value !== undefined ? String(value).padStart(2, '0') : '00'}
+                    </div>
+                    <div className="font-mono text-[9px] uppercase tracking-widest text-white/90 leading-none">{unit}</div>
                 </div>
             ))}
         </div>
@@ -210,66 +222,142 @@ export default function Home() {
         }
     ];
 
+    const [lastInteraction, setLastInteraction] = useState(0);
+
+    const handleInteraction = () => setLastInteraction(Date.now());
+
+    const nextSlide = () => {
+        setHeroSlide((p) => (p + 1) % heroSlides.length);
+        handleInteraction();
+    };
+
+    const prevSlide = () => {
+        setHeroSlide((p) => (p === 0 ? heroSlides.length - 1 : p - 1));
+        handleInteraction();
+    };
+
+    const [touchStart, setTouchStart] = useState(null);
+    const [touchEnd, setTouchEnd] = useState(null);
+
+    const onTouchStart = (e) => {
+        setTouchEnd(null);
+        setTouchStart(e.targetTouches[0].clientX);
+    };
+
+    const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
+
+    const onTouchEnd = () => {
+        if (!touchStart || !touchEnd) return;
+        const distance = touchStart - touchEnd;
+        if (distance > 50) {
+            nextSlide();
+        } else if (distance < -50) {
+            prevSlide();
+        }
+    };
+
     useEffect(() => {
         if (theme === 'light') {
-            const interval = setInterval(() => setHeroSlide((p) => (p + 1) % 3), 5000);
+            const interval = setInterval(() => setHeroSlide((p) => (p + 1) % heroSlides.length), 5000);
             return () => clearInterval(interval);
         }
-    }, [theme]);
+    }, [theme, lastInteraction]);
 
     if (theme === 'light') {
         return (
             <main className="bg-white text-black min-h-screen">
                 {/* Section 2: Main Hero Banner (Slider) */}
-                <section className="relative w-full h-[280px] md:h-[520px] overflow-hidden">
+                <section 
+                    className="relative w-full h-[200px] md:h-[280px] lg:h-[360px] xl:h-[400px] 2xl:h-[440px] max-h-[440px] overflow-hidden group bg-gray-100"
+                    onTouchStart={onTouchStart}
+                    onTouchMove={onTouchMove}
+                    onTouchEnd={onTouchEnd}
+                >
                     {heroSlides.map((slide, i) => (
                         <div
                             key={i}
-                            className={`absolute inset-0 transition-all duration-700 ease-in-out ${heroSlide === i ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full'}`}
+                            className={`absolute inset-0 transition-opacity duration-700 ease-in-out flex ${heroSlide === i ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
                             style={{ background: slide.fallback }}
                         >
-                            <img src={slide.image} alt="" className="w-full h-full object-cover" onError={(e) => e.target.style.display = 'none'} />
+                            <img src={slide.image} alt="Hero Banner" className="absolute inset-0 w-full h-full object-cover object-center" onError={(e) => e.target.style.display = 'none'} />
                             <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
-                            <div className={`absolute inset-0 flex flex-col justify-center px-6 md:px-20 max-w-2xl ${language === 'ar' ? 'items-end text-right' : 'items-start text-left'}`}>
+                            <div className={`absolute inset-0 flex flex-col justify-center px-6 md:px-12 lg:px-24 max-w-3xl ${language === 'ar' ? 'items-end text-right ml-auto' : 'items-start text-left'}`}>
                                 <p className="font-mono text-[10px] md:text-xs tracking-widest text-white/80 mb-2 uppercase">{slide.label}</p>
-                                <h1 className="font-serif text-3xl md:text-6xl text-white mb-4 leading-tight">{slide.headline}</h1>
-                                <p className="font-sans text-sm md:text-lg text-white/90 mb-6 md:mb-8">{slide.sub}</p>
+                                <h1 className="font-serif text-[20px] lg:text-[32px] text-white mb-2 md:mb-1 leading-tight">{slide.headline}</h1>
+                                <p className="font-sans text-[10px] md:text-sm text-white/90 mb-3 md:mb-4 hidden sm:block max-w-[250px] md:max-w-none">{slide.sub}</p>
                                 <Link
                                     to={slide.link}
-                                    className={`px-6 md:px-10 py-3 md:py-4 font-mono text-[10px] md:text-xs tracking-widest uppercase transition-all duration-300 ${slide.color === 'gold' ? 'bg-accent text-white hover:bg-accent-dark' : 'bg-black text-white hover:bg-gray-900'}`}
+                                    className={`px-4 lg:px-[24px] py-2 lg:py-[10px] max-w-max font-mono text-[9px] md:text-[10px] tracking-widest uppercase transition-all duration-300 ${slide.color === 'gold' ? 'bg-accent text-white hover:bg-accent-dark' : 'bg-black text-white hover:bg-gray-900'}`}
                                 >
                                     {slide.cta}
                                 </Link>
                             </div>
                         </div>
                     ))}
-                    {/* Dots */}
-                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                    
+                    {/* Desktop Arrows - Left & Right Edges */}
+                    <button 
+                        onClick={prevSlide}
+                        className={`hidden md:flex absolute top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center bg-black/20 text-white hover:bg-black/60 backdrop-blur-sm transition-colors z-20 ${language === 'ar' ? 'right-2 lg:right-4 rotate-180' : 'left-2 lg:left-4'}`}
+                        aria-label="Previous banner"
+                    >
+                        <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <button 
+                        onClick={nextSlide}
+                        className={`hidden md:flex absolute top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center bg-black/20 text-white hover:bg-black/60 backdrop-blur-sm transition-colors z-20 ${language === 'ar' ? 'left-2 lg:left-4 rotate-180' : 'right-2 lg:right-4'}`}
+                        aria-label="Next banner"
+                    >
+                        <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+                    </button>
+
+                    {/* Dots - Bottom Center */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
                         {heroSlides.map((_, i) => (
                             <button
                                 key={i}
-                                onClick={() => setHeroSlide(i)}
-                                className={`w-2 h-2 rounded-full transition-all ${heroSlide === i ? 'bg-white w-6' : 'bg-white/40'}`}
+                                onClick={() => {
+                                    setHeroSlide(i);
+                                    handleInteraction();
+                                }}
+                                className={`w-2 h-2 rounded-full transition-all ${heroSlide === i ? 'bg-white w-6' : 'bg-white/40 cursor-pointer hover:bg-white/80'}`}
+                                aria-label={`Go to slide ${i + 1}`}
                             />
                         ))}
                     </div>
                 </section>
 
-                {/* Section 3: Category Shortcut Icons Row */}
-                <section className="py-8 md:py-16">
+                {/* Section 3 & 4: Top Categories Row (Lenskart Style) */}
+                <section className="pt-8 md:pt-16 pb-6 md:pb-8 bg-white overflow-hidden">
                     <div className="max-w-[1440px] mx-auto px-4 md:px-10">
-                        <div className="flex gap-4 md:grid md:grid-cols-4 overflow-x-auto scrollbar-hide pb-4">
-                            {lightCategoryCards.map((card) => (
+                        <h2 className={`font-sans text-[28px] font-bold text-[#1A1814] mb-6 md:mb-8 ${language === 'ar' ? 'text-right' : 'text-left'}`}>
+                            {t('section.top_categories')}
+                        </h2>
+                        {/* Mobile: Flex scroll | Tablet: Grid 4 cols | Desktop: Grid 6 cols */}
+                        <div className="flex md:grid md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-5 overflow-x-auto scrollbar-hide pb-6 rtl-flip-row" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                            {lenskartCategories.map((cat) => (
                                 <Link
-                                    key={card.key}
-                                    to={card.path}
-                                    className="relative flex-shrink-0 w-40 h-36 md:w-auto md:h-44 rounded-xl overflow-hidden group shadow-sm"
-                                    style={{ backgroundColor: card.fallback }}
+                                    key={cat.key}
+                                    to={cat.path}
+                                    className="flex-shrink-0 w-[116px] h-[130px] md:w-auto md:h-[200px] rounded-[12px] md:rounded-[16px] bg-[#F5F5F5] flex flex-col justify-between items-center group transition-all duration-200 ease-in-out hover:bg-[#F0EDE6] hover:-translate-y-[2px] hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)] relative overflow-hidden"
                                 >
-                                    <img src={card.image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onError={(e) => e.target.style.display = 'none'} />
-                                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-                                    <div className="absolute inset-x-0 bottom-4 text-center">
-                                        <span className="font-serif text-white text-lg md:text-xl tracking-wide">{t(card.titleKey)}</span>
+                                    {cat.badge && (
+                                        <div className={`absolute top-0 right-0 md:rounded-bl-[16px] text-[8px] md:text-[10px] font-mono tracking-wider z-10 ${cat.badgeClass}`}>
+                                            {t(cat.badge)}
+                                        </div>
+                                    )}
+                                    <div className="flex-1 w-full flex items-center justify-center pt-3 md:pt-4">
+                                        <img 
+                                            src={cat.image} 
+                                            alt={t(cat.labelKey)} 
+                                            className="w-[70px] h-[70px] md:w-[140px] md:h-[140px] object-contain group-hover:scale-105 transition-transform duration-300"
+                                            onError={(e) => e.target.style.display = 'none'}
+                                        />
+                                    </div>
+                                    <div className="pb-2 md:pb-3 w-full text-center">
+                                        <span className="font-sans text-[11px] md:text-[14px] font-medium text-[#1A1814]">
+                                            {t(cat.labelKey)}
+                                        </span>
                                     </div>
                                 </Link>
                             ))}
@@ -277,30 +365,8 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* Section 4: Promotional Double Banner Row */}
-                <section className="py-6 md:py-10 bg-[#F7F4EF]">
-                    <div className="max-w-[1440px] mx-auto px-4 md:px-10">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <Link to="/eyeglasses" className="relative h-48 md:h-64 rounded-2xl overflow-hidden group" style={{ background: 'linear-gradient(to right, #1A1814, #3D3020)' }}>
-                                <img src={promoMen} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={(e) => e.target.style.display = 'none'} />
-                                <div className="absolute inset-0 bg-black/30 flex flex-col justify-end p-6 md:p-10">
-                                    <h2 className="font-serif text-2xl md:text-3xl text-white mb-2">{t('home.him_banner_title')}</h2>
-                                    <span className="text-white text-sm underline underline-offset-4">{t('section.view_all')}</span>
-                                </div>
-                            </Link>
-                            <Link to="/eyeglasses?category=kids" className="relative h-48 md:h-64 rounded-2xl overflow-hidden group" style={{ background: 'linear-gradient(to right, #1A2A3A, #0C1A2A)' }}>
-                                <img src={promoKids} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={(e) => e.target.style.display = 'none'} />
-                                <div className="absolute inset-0 bg-black/30 flex flex-col justify-end p-6 md:p-10">
-                                    <h2 className="font-serif text-2xl md:text-3xl text-white mb-2">{t('home.kids_banner_title')}</h2>
-                                    <span className="text-white text-sm underline underline-offset-4">{t('section.view_all')}</span>
-                                </div>
-                            </Link>
-                        </div>
-                    </div>
-                </section>
-
                 {/* Section 5: New Arrivals Section */}
-                <section ref={arrivalsRef} className="py-12 md:py-24">
+                <section ref={arrivalsRef} className="pt-5 md:pt-8 pb-8 md:pb-16">
                     <div className="max-w-[1440px] mx-auto px-4 md:px-10">
                         <div className="text-center mb-10 md:mb-16 reveal">
                             <h2 className="font-serif text-3xl md:text-5xl text-black mb-2">{t('section.new_arrivals')}</h2>
@@ -318,18 +384,20 @@ export default function Home() {
                 </section>
 
                 {/* Section 6: Summer Sale Banner (Full Width) */}
-                <section className="py-16 md:py-24 bg-gradient-to-r from-[#C8A00A] to-[#E8B84B] text-white overflow-hidden relative">
-                    <div className="max-w-[1440px] mx-auto px-4 md:px-10 text-center relative z-10">
-                        <h2 className="font-serif text-4xl md:text-7xl mb-2">{t('home.summer_sale_title')}</h2>
-                        <p className="font-mono text-lg md:text-2xl tracking-[0.2em] mb-4">{t('home.up_to_40_off')}</p>
-                        <p className="font-sans text-white/80 mb-8">{t('home.sale_limited_time')}</p>
-                        <CountdownTimer targetDate={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)} />
+                <section className="h-[200px] md:h-[240px] lg:h-[280px] max-h-[280px] w-full bg-gradient-to-r from-[#C8A00A] to-[#E8B84B] text-white relative flex justify-center overflow-hidden">
+                    <div className="relative z-10 flex flex-col items-center justify-center w-full h-full text-center overflow-hidden px-[24px] py-[16px] gap-[8px]">
+                        <h2 className="font-serif text-[20px] lg:text-[28px] leading-none m-0">{t('home.summer_sale_title')}</h2>
+                        <p className="font-mono text-[16px] lg:text-[20px] tracking-[0.2em] leading-none m-0">{t('home.up_to_40_off')}</p>
+                        <p className="font-sans text-[12px] text-white/90 leading-none hidden md:block m-0">{t('home.sale_limited_time')}</p>
                         <Link
                             to="/eyeglasses"
-                            className="inline-block mt-12 px-8 py-4 bg-black text-white font-mono text-sm tracking-widest uppercase hover:bg-gray-900 transition-all rounded-full"
+                            className="inline-flex mt-1 items-center justify-center px-[20px] py-[8px] text-[13px] bg-black text-white font-mono tracking-widest uppercase hover:bg-gray-900 transition-all rounded-full m-0"
                         >
                             {t('home.shop_the_sale')}
                         </Link>
+                        <div className="mt-1">
+                            <CountdownTimer targetDate={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)} />
+                        </div>
                     </div>
                     {/* Decorative circles */}
                     <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
@@ -337,7 +405,7 @@ export default function Home() {
                 </section>
 
                 {/* Section 7: Bestsellers Grid */}
-                <section ref={bestsellersRef} className="py-12 md:py-24 bg-white">
+                <section ref={bestsellersRef} className="pt-8 md:pt-16 pb-6 lg:pb-10 bg-white">
                     <div className="max-w-[1440px] mx-auto px-4 md:px-10">
                         <div className="text-center mb-10 md:mb-16 reveal">
                             <h2 className="font-serif text-3xl md:text-5xl text-black mb-2">{t('section.bestsellers')}</h2>
@@ -354,7 +422,7 @@ export default function Home() {
                 </section>
 
                 {/* Section 8: Why Choose EYEMOOD — 4 Value Props */}
-                <section ref={philosophyRef} className="py-12 md:py-24 border-y border-gray-100">
+                <section ref={philosophyRef} className="pt-6 lg:pt-10 pb-8 md:pb-16 border-b border-gray-100">
                     <div className="max-w-[1440px] mx-auto px-4 md:px-10">
                         <div className="text-center mb-10 md:mb-16 reveal">
                             <h2 className="font-serif text-2xl md:text-4xl text-black uppercase tracking-tight">{t('home.why_choose')}</h2>
@@ -372,7 +440,7 @@ export default function Home() {
                 </section>
 
                 {/* Section 9: Featured Collection Full Width Banner */}
-                <section className="relative h-[300px] md:h-[450px] overflow-hidden group" style={{ background: 'linear-gradient(to right, #3D2A00, #C8A00A)' }}>
+                <section className="relative h-[200px] md:h-[300px] max-h-[300px] overflow-hidden group" style={{ background: 'linear-gradient(to right, #3D2A00, #C8A00A)' }}>
                     <img src={featuredDesert} alt="" className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110" onError={(e) => e.target.style.display = 'none'} />
                     <div className="absolute inset-0 bg-black/40" />
                     <div className={`absolute inset-0 flex flex-col justify-center px-6 md:px-20 ${language === 'ar' ? 'items-end text-right' : 'items-start text-left'}`}>
@@ -386,7 +454,7 @@ export default function Home() {
                 </section>
 
                 {/* Section 10: Email Subscription Strip */}
-                <section ref={emailRef} className="py-12 md:py-20 bg-[#F7F4EF]">
+                <section ref={emailRef} className="py-8 md:py-16 bg-[#F7F4EF]">
                     <div className="max-w-[1440px] mx-auto px-4 md:px-10 text-center">
                         <div className="max-w-2xl mx-auto reveal">
                             <h2 className="font-serif text-3xl md:text-4xl text-black mb-3">{t('home.stay_in_frame')}</h2>

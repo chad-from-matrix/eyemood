@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     const footerLinks = {
         Shop: [
@@ -80,6 +80,64 @@ export default function Footer() {
                                 {t('footer.subscribe_button')}
                             </button>
                         </form>
+                    </div>
+                </div>
+
+                {/* Business Credentials Section */}
+                <div className="border-t py-6 mt-8" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                    <div className={`flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 w-full ${language === 'ar' ? 'md:flex-row-reverse' : ''}`}>
+                        
+                        {/* Item 1 - Commercial Register */}
+                        <div className={`flex items-center gap-3 ${language === 'ar' ? 'flex-row-reverse text-right' : 'text-left'}`}>
+                            <div className="text-2xl">🇸🇦</div>
+                            <div>
+                                <div className="text-[#888880] text-[11px] uppercase tracking-wider mb-0.5">
+                                    {language === 'ar' ? 'السجل التجاري' : 'Commercial Register'}
+                                </div>
+                                <div className="text-white font-bold text-[14px]">
+                                    4031264234
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Divider 1 */}
+                        <div className="hidden md:block w-px h-[40px]" style={{ backgroundColor: 'rgba(255,255,255,0.15)' }} />
+                        <div className="md:hidden w-[100px] h-px" style={{ backgroundColor: 'rgba(255,255,255,0.15)' }} />
+
+                        {/* Item 2 - VAT Account Number */}
+                        <div className={`flex items-center gap-3 ${language === 'ar' ? 'flex-row-reverse text-right' : 'text-left'}`}>
+                            <div>
+                                <div className="text-[#888880] text-[11px] uppercase tracking-wider mb-0.5">
+                                    {language === 'ar' ? 'رقم حساب ضريبة القيمة المضافة' : 'VAT Account Number'}
+                                </div>
+                                <div className="text-white font-bold text-[14px]">
+                                    311256876600003
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Divider 2 */}
+                        <div className="hidden md:block w-px h-[40px]" style={{ backgroundColor: 'rgba(255,255,255,0.15)' }} />
+                        <div className="md:hidden w-[100px] h-px" style={{ backgroundColor: 'rgba(255,255,255,0.15)' }} />
+
+                        {/* Item 3 - SBC Verified */}
+                        <div className={`flex items-center gap-3 ${language === 'ar' ? 'flex-row-reverse text-right' : 'text-left'}`}>
+                            <div className="flex items-center justify-center text-[#C8A96E] flex-shrink-0">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="M9 12l2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div className="text-[#888880] text-[11px] uppercase tracking-wider mb-0.5">
+                                    {language === 'ar' ? 'موثق على' : 'Verified on'}
+                                </div>
+                                <div className="text-white font-bold text-[14px]">
+                                    SBC
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 

@@ -368,3 +368,43 @@ html[dir="rtl"] .rtl-flip-text {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
 }
+
+/* ============================================================
+   GLOBAL BANNER CONSTRAINTS
+   Enforces maximum heights to match Lenskart reference
+   ============================================================ */
+.promo-banner {
+  max-height: 320px !important;
+}
+
+.banner-image {
+  object-fit: cover !important;
+  object-position: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Custom Price Slider Thumb Overrides */
+.range-custom::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #B8922A;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.range-custom::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #B8922A;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  pointer-events: auto;
+}

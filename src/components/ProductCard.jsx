@@ -14,7 +14,7 @@ export default function ProductCard({ product, onQuickView, compact }) {
     const handleAddToCart = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openLensModal({ ...product, color: product.colors[0] });
+        openLensModal({ ...product, color: product.colors?.[0] || '#000000' });
     };
 
     const handleWishlist = (e) => {
@@ -113,7 +113,7 @@ export default function ProductCard({ product, onQuickView, compact }) {
 
                 {/* Color swatches — hidden on mobile compact */}
                 <div className="hidden md:flex gap-1.5 mt-3">
-                    {product.colors.map((color) => (
+                    {(product.colors || []).map((color) => (
                         <span
                             key={color}
                             className="w-3 h-3 rounded-full border border-white/20"

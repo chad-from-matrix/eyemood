@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import CartDrawer from './CartDrawer';
 
-const LOGO_URL = 'https://res.cloudinary.com/duik3dpki/image/upload/v1772659441/153799-removebg-preview_rq7pz3.png';
+
 function LanguageToggle() {
     const { language, toggleLanguage } = useLanguage();
     const isEn = language === 'en';
@@ -129,9 +129,9 @@ export default function Navbar({ onSearchToggle }) {
                     {/* Logo Lockup */}
                     <Link to="/" className={`flex items-center gap-2.5 ${language === 'ar' ? 'flex-row-reverse' : ''}`}>
                         <img
-                            src={LOGO_URL}
+                            src={theme === 'light' ? 'https://res.cloudinary.com/duik3dpki/image/upload/v1774723623/2_20260305_013230_0001_1_asllpd.png' : 'https://res.cloudinary.com/duik3dpki/image/upload/v1772659441/153799-removebg-preview_rq7pz3.png'}
                             alt="EYEMOOD"
-                            className="h-[7rem] w-auto"
+                            className="h-12 md:h-16 w-auto"
                         />
                         <div className={`flex flex-col ${language === 'ar' ? 'items-end' : 'items-start'}`} style={{ position: 'relative' }}>
                             <span
@@ -141,7 +141,7 @@ export default function Navbar({ onSearchToggle }) {
                                     fontWeight: 700,
                                     fontSize: 'clamp(17px, 2.5vw, 22px)',
                                     letterSpacing: language === 'ar' ? '0' : '0.2em',
-                                    color: 'var(--theme-text)',
+                                    color: theme === 'light' ? '#1A1814' : '#FFFFFF',
                                     direction: language === 'ar' ? 'rtl' : 'ltr',
                                 }}
                             >

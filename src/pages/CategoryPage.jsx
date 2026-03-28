@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { products } from '../data/products';
 import ProductGrid from '../components/ProductGrid';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import CategoryPageLight from './CategoryPageLight';
 
 /* ── Reusable category filter sidebar ── */
 function CategoryFilterSidebar({ filters, onChange, filterConfig }) {
@@ -129,6 +131,9 @@ const categoryConfigs = {
 
 /* ── Main component ── */
 export default function CategoryPage({ category }) {
+    const { theme } = useTheme();
+    if (theme === 'light') return <CategoryPageLight category={category} />;
+
     const config = categoryConfigs[category];
     const { t, language } = useLanguage();
     const [searchParams] = useSearchParams();

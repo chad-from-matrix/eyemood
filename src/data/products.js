@@ -4,17 +4,11 @@ const eyewearImages = [
     'https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&q=80',
     'https://images.unsplash.com/photo-1529271230144-e8c648ef570d?w=600&q=80',
     'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=600&q=80',
-    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80',
-    'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=600&q=80',
-    'https://images.unsplash.com/photo-1582142839970-2b9e04b60f65?w=600&q=80',
-    'https://images.unsplash.com/photo-1607461386842-1e7b20b05e21?w=600&q=80',
-    'https://images.unsplash.com/photo-1612459284270-d6d1f072c9e8?w=600&q=80',
-    'https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?w=600&q=80',
-    'https://images.unsplash.com/photo-1473496169904-658ba7574b51?w=600&q=80',
+    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80'
 ];
 
 export const products = [
-    // ── EYEGLASSES ──
+    // ── EYEGLASSES - EXISTING ──
     {
         id: 1,
         name: 'Obsidian Round',
@@ -25,10 +19,11 @@ export const products = [
         frameShape: 'Round',
         lensType: 'Clear',
         material: 'Acetate',
+        frameWidth: 'Medium',
+        features: ['Lightweight', 'Anti-Scratch'],
         colors: ['#1A1A1A', '#3D2B1F', '#2B3A2B'],
         images: [eyewearImages[0], eyewearImages[1]],
-        description:
-            'Clean circular silhouette with ultra-thin acetate frames. Minimalist architecture for the discerning eye. Handcrafted in a small family-run studio.',
+        description: 'Clean circular silhouette with ultra-thin acetate frames. Minimalist architecture for the discerning eye.',
         isBestseller: true,
         isNew: false,
         inStock: true,
@@ -39,14 +34,15 @@ export const products = [
         price: 259,
         originalPrice: 310,
         productType: 'eyeglasses',
-        gender: 'Unisex',
+        gender: 'Men',
         frameShape: 'Round',
         lensType: 'Anti-Reflective',
         material: 'Metal',
+        frameWidth: 'Narrow',
+        features: ['Flexible'],
         colors: ['#1A1A1A', '#C0C0C0'],
-        images: [eyewearImages[8], eyewearImages[9]],
-        description:
-            'Delicately thin metal round frames. Inspired by early 20th-century optics, refined for the modern intellectual.',
+        images: [eyewearImages[2], eyewearImages[3]],
+        description: 'Delicately thin metal round frames. Inspired by early 20th-century optics, refined for the modern intellectual.',
         isBestseller: false,
         isNew: false,
         inStock: true,
@@ -61,35 +57,37 @@ export const products = [
         frameShape: 'Square',
         lensType: 'Blue Light Block',
         material: 'Acetate',
+        frameWidth: 'Wide',
+        features: ['Lightweight'],
         colors: ['#F0EDE6', '#C8A96E', '#1A1A1A'],
-        images: [eyewearImages[10], eyewearImages[11]],
-        description:
-            'Sharp geometric edges with a translucent acetate finish. A frame that commands attention without demanding it.',
+        images: [eyewearImages[4], eyewearImages[5]],
+        description: 'Sharp geometric edges with a translucent acetate finish. A frame that commands attention without demanding it.',
         isBestseller: true,
         isNew: true,
         inStock: true,
     },
     {
         id: 10,
-        name: 'Apex Square',
+        name: 'Apex Rectangle',
         price: 359,
         originalPrice: 420,
         productType: 'eyeglasses',
         gender: 'Men',
-        frameShape: 'Rectangular',
+        frameShape: 'Rectangle',
         lensType: 'Clear',
         material: 'Titanium',
+        frameWidth: 'Medium',
+        features: ['Flexible', 'Water Resistant'],
         colors: ['#1A1A1A', '#8B7355', '#2D3A2D'],
-        images: [eyewearImages[7], eyewearImages[6]],
-        description:
-            'Bold proportions with a refined matte finish. The Apex balances statement and restraint for the modern professional.',
+        images: [eyewearImages[5], eyewearImages[4]],
+        description: 'Bold proportions with a refined matte finish. The Apex balances statement and restraint for the modern professional.',
         isBestseller: false,
         isNew: false,
         inStock: true,
     },
     {
         id: 11,
-        name: 'Lune Round',
+        name: 'Lune Oval',
         price: 310,
         originalPrice: null,
         productType: 'eyeglasses',
@@ -97,10 +95,11 @@ export const products = [
         frameShape: 'Oval',
         lensType: 'Photochromic',
         material: 'TR90',
+        frameWidth: 'Medium',
+        features: ['UV400', 'Flexible'],
         colors: ['#D4C5B0', '#F0EDE6', '#1A1A1A'],
-        images: [eyewearImages[9], eyewearImages[8]],
-        description:
-            'Soft oval frames in parchment acetate. A timeless silhouette that speaks quietly and carries conviction.',
+        images: [eyewearImages[3], eyewearImages[2]],
+        description: 'Soft oval frames in parchment acetate. A timeless silhouette that speaks quietly and carries conviction.',
         isBestseller: true,
         isNew: true,
         inStock: true,
@@ -115,16 +114,114 @@ export const products = [
         frameShape: 'Cat-Eye',
         lensType: 'Anti-Reflective',
         material: 'Acetate',
+        frameWidth: 'Narrow',
+        features: ['Anti-Scratch'],
         colors: ['#2C1A0E', '#F0EDE6'],
-        images: [eyewearImages[4], eyewearImages[5]],
-        description:
-            'A refined cat-eye optical frame with premium anti-reflective coating. Designed for those who make a statement in every room.',
+        images: [eyewearImages[1], eyewearImages[0]],
+        description: 'A refined cat-eye optical frame with premium anti-reflective coating. Designed for those who make a statement in every room.',
         isBestseller: false,
         isNew: true,
         inStock: true,
     },
+    {
+        id: 17,
+        name: 'Junior Explorer',
+        price: 189,
+        originalPrice: null,
+        productType: 'eyeglasses',
+        gender: 'Kids',
+        frameShape: 'Rectangle',
+        lensType: 'Clear',
+        material: 'TR90',
+        frameWidth: 'Narrow',
+        features: ['Flexible', 'Anti-Scratch'],
+        colors: ['#0000FF', '#FF0000'],
+        images: [eyewearImages[0], eyewearImages[1]],
+        description: 'Durable and flexible frames designed specifically for active kids.',
+        isBestseller: true,
+        isNew: true,
+        inStock: true,
+    },
 
-    // ── SUNGLASSES ──
+    // ── EYEGLASSES - NEW DEMO SPREADS ──
+    // 3 Men Acetate Round prices: 299, 450, 180
+    {
+        id: 200, name: 'Cambridge Round', price: 299, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Men', frameShape: 'Round', material: 'Acetate', images: [eyewearImages[4], eyewearImages[5]],
+        description: 'Classic intellectual round acetate frames with premium hardware.', isBestseller: true, isNew: false, inStock: true,
+    },
+    {
+        id: 201, name: 'Oxford Reserve', price: 450, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Men', frameShape: 'Round', material: 'Acetate', images: [eyewearImages[2], eyewearImages[3]],
+        description: 'Heavy gauge hand-polished acetate. A bold statement round frame.', isBestseller: false, isNew: true, inStock: true,
+    },
+    {
+        id: 202, name: 'Student Essential', price: 180, originalPrice: 220, productType: 'eyeglasses',
+        gender: 'Men', frameShape: 'Round', material: 'Acetate', images: [eyewearImages[0], eyewearImages[1]],
+        description: 'Lightweight everyday acetate rounds that never go out of style.', isBestseller: false, isNew: false, inStock: true,
+    },
+    // 3 Women Metal Cat-Eye prices: 350, 520, 290
+    {
+        id: 203, name: 'Elegance Point', price: 350, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Women', frameShape: 'Cat-Eye', material: 'Metal', images: [eyewearImages[5], eyewearImages[4]],
+        description: 'Sophisticated thin metal wire cat-eye frames.', isBestseller: true, isNew: true, inStock: true,
+    },
+    {
+        id: 204, name: 'Milan Vogue', price: 520, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Women', frameShape: 'Cat-Eye', material: 'Metal', images: [eyewearImages[3], eyewearImages[2]],
+        description: 'Ultra-premium titanium-blend metal with sharp, dramatic sweeping edges.', isBestseller: false, isNew: true, inStock: true,
+    },
+    {
+        id: 205, name: 'City Sweep', price: 290, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Women', frameShape: 'Cat-Eye', material: 'Metal', images: [eyewearImages[1], eyewearImages[0]],
+        description: 'Everyday lightweight metal frame with subtle cat-eye lifting.', isBestseller: true, isNew: false, inStock: true,
+    },
+    // 2 Kids TR90 Round prices: 150, 199
+    {
+        id: 206, name: 'Playful Round', price: 150, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Kids', frameShape: 'Round', material: 'TR90', images: [eyewearImages[0], eyewearImages[2]],
+        description: 'Indestructible TR90 round frames made for playground adventures.', isBestseller: true, isNew: false, inStock: true,
+    },
+    {
+        id: 207, name: 'School Circle', price: 199, originalPrice: 250, productType: 'eyeglasses',
+        gender: 'Kids', frameShape: 'Round', material: 'TR90', images: [eyewearImages[4], eyewearImages[3]],
+        description: 'Premium ultra-flexible learning glasses in soft matte colors.', isBestseller: false, isNew: true, inStock: true,
+    },
+    // 2 Unisex Titanium Rectangle prices: 899, 750
+    {
+        id: 208, name: 'Exec Precision', price: 899, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Unisex', frameShape: 'Rectangle', material: 'Titanium', images: [eyewearImages[5], eyewearImages[1]],
+        description: 'Masterfully crafted from aerospace-grade titanium in Japan.', isBestseller: false, isNew: true, inStock: true,
+    },
+    {
+        id: 209, name: 'C-Suite Lite', price: 750, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Unisex', frameShape: 'Rectangle', material: 'Titanium', images: [eyewearImages[2], eyewearImages[4]],
+        description: 'Minimalist titanium rectangle holding a barely-there profile.', isBestseller: true, isNew: false, inStock: true,
+    },
+    // 2 Men Metal Square prices: 380, 420
+    {
+        id: 210, name: 'Gridiron Square', price: 380, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Men', frameShape: 'Square', material: 'Metal', images: [eyewearImages[3], eyewearImages[0]],
+        description: 'Robust metal alloy casting a strict square silhouette.', isBestseller: false, isNew: false, inStock: true,
+    },
+    {
+        id: 211, name: 'Industrial Edge', price: 420, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Men', frameShape: 'Square', material: 'Metal', images: [eyewearImages[1], eyewearImages[5]],
+        description: 'Modernist exposed hardware detailing on a clean square wireframe.', isBestseller: false, isNew: true, inStock: true,
+    },
+    // 2 Women Acetate Oval prices: 310, 480
+    {
+        id: 212, name: 'Soft Ellipse', price: 310, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Women', frameShape: 'Oval', material: 'Acetate', images: [eyewearImages[4], eyewearImages[2]],
+        description: 'Delicately sweeping oval acetate curves flattering universal face types.', isBestseller: true, isNew: false, inStock: true,
+    },
+    {
+        id: 213, name: 'Parisian Oval', price: 480, originalPrice: null, productType: 'eyeglasses',
+        gender: 'Women', frameShape: 'Oval', material: 'Acetate', images: [eyewearImages[0], eyewearImages[5]],
+        description: 'Chunky bold oval lines bringing 90s editorial flair into reality.', isBestseller: false, isNew: true, inStock: true,
+    },
+
+    // ── SUNGLASSES - EXISTING ──
     {
         id: 2,
         name: 'Meridian Square',
@@ -132,14 +229,11 @@ export const products = [
         originalPrice: 399,
         productType: 'sunglasses',
         gender: 'Men',
-        frameShape: 'Wayfarer',
-        lensType: 'Tinted',
+        frameShape: 'Square',
         lensColor: 'Brown',
-        uvProtection: 'UV400',
-        colors: ['#8B7355', '#1A1A1A', '#4A4A4A'],
+        material: 'Acetate',
         images: [eyewearImages[2], eyewearImages[3]],
-        description:
-            'Architectural square frames with a subtle amber tint. Inspired by brutalist design, softened for everyday wear.',
+        description: 'Architectural square frames with a subtle amber tint.',
         isBestseller: false,
         isNew: true,
         inStock: true,
@@ -152,13 +246,10 @@ export const products = [
         productType: 'sunglasses',
         gender: 'Women',
         frameShape: 'Cat-Eye',
-        lensType: 'Tinted',
         lensColor: 'Gradient',
-        uvProtection: 'UV400',
-        colors: ['#2C1A0E', '#1A1A1A', '#8B6914'],
+        material: 'Acetate',
         images: [eyewearImages[4], eyewearImages[5]],
-        description:
-            'Sculpted cat-eye profile with an editorial sweep. Tortoiseshell or matte black — both unmistakable.',
+        description: 'Sculpted cat-eye profile with an editorial sweep. Tortoiseshell or matte black.',
         isBestseller: true,
         isNew: true,
         inStock: true,
@@ -171,13 +262,10 @@ export const products = [
         productType: 'sunglasses',
         gender: 'Men',
         frameShape: 'Aviator',
-        lensType: 'Photochromic',
         lensColor: 'Black',
-        uvProtection: 'UV400',
-        colors: ['#2D2D2D', '#8B7355'],
-        images: [eyewearImages[6], eyewearImages[7]],
-        description:
-            'The timeless aviator reinterpreted through a dark lens. Photochromic adaptation for city light conditions.',
+        material: 'Metal',
+        images: [eyewearImages[5], eyewearImages[4]],
+        description: 'The timeless aviator reinterpreted through a dark lens.',
         isBestseller: true,
         isNew: false,
         inStock: true,
@@ -190,13 +278,10 @@ export const products = [
         productType: 'sunglasses',
         gender: 'Unisex',
         frameShape: 'Aviator',
-        lensType: 'Tinted',
         lensColor: 'Brown',
-        uvProtection: 'UV400',
-        colors: ['#4A3728', '#1A1A1A'],
+        material: 'Titanium',
         images: [eyewearImages[1], eyewearImages[0]],
-        description:
-            'Warm amber-tinted lenses in a classic double-bridge frame. For late afternoon light and golden-hour living.',
+        description: 'Warm amber-tinted lenses in a classic double-bridge frame.',
         isBestseller: false,
         isNew: true,
         inStock: true,
@@ -209,13 +294,10 @@ export const products = [
         productType: 'sunglasses',
         gender: 'Women',
         frameShape: 'Cat-Eye',
-        lensType: 'Photochromic',
         lensColor: 'Grey',
-        uvProtection: 'UV400',
-        colors: ['#1A1A1A', '#3D1A0E'],
+        material: 'Acetate',
         images: [eyewearImages[3], eyewearImages[2]],
-        description:
-            'An architectural uplift on the classic cat-eye. Photochromic lenses adapt from gallery white to evening amber.',
+        description: 'An architectural uplift on the classic cat-eye.',
         isBestseller: false,
         isNew: false,
         inStock: true,
@@ -228,32 +310,26 @@ export const products = [
         productType: 'sunglasses',
         gender: 'Men',
         frameShape: 'Round',
-        lensType: 'Tinted',
         lensColor: 'Green',
-        uvProtection: 'UV400',
-        colors: ['#2B2418', '#1A1A1A'],
-        images: [eyewearImages[5], eyewearImages[4]],
-        description:
-            "Vintage-inspired round frames with a dark gradient lens. The creative's daily frame.",
+        material: 'Metal',
+        images: [eyewearImages[4], eyewearImages[1]],
+        description: "Vintage-inspired round frames with a dark gradient lens.",
         isBestseller: true,
         isNew: false,
         inStock: false,
     },
     {
         id: 12,
-        name: 'Phantom Aviator',
+        name: 'Phantom Shield',
         price: 449,
         originalPrice: null,
         productType: 'sunglasses',
         gender: 'Unisex',
         frameShape: 'Shield',
-        lensType: 'Photochromic',
         lensColor: 'Mirror',
-        uvProtection: 'UV400',
-        colors: ['#1A1A1A', '#2A2A35'],
-        images: [eyewearImages[11], eyewearImages[10]],
-        description:
-            'The pinnacle of the EYEMOOD collection. Ultra-lightweight titanium frame with photochromic lens technology. A frame built for every light condition.',
+        material: 'Titanium',
+        images: [eyewearImages[2], eyewearImages[0]],
+        description: 'Ultra-lightweight titanium frame with mirrored lens technology.',
         isBestseller: true,
         isNew: true,
         inStock: true,
@@ -266,16 +342,70 @@ export const products = [
         productType: 'sunglasses',
         gender: 'Unisex',
         frameShape: 'Wrap',
-        lensType: 'Tinted',
         lensColor: 'Black',
-        uvProtection: 'UV400',
-        colors: ['#1A1A1A', '#2D2D2D'],
-        images: [eyewearImages[6], eyewearImages[7]],
-        description:
-            'Full-coverage wrap-around silhouette engineered for active lifestyles. Maximum protection, zero compromise on style.',
+        material: 'TR90',
+        images: [eyewearImages[5], eyewearImages[3]],
+        description: 'Full-coverage wrap-around silhouette engineered for active lifestyles.',
         isBestseller: false,
         isNew: true,
         inStock: true,
+    },
+
+    // ── SUNGLASSES - NEW DEMO SPREADS ──
+    // 2 Men Aviator Black lens prices: 450, 620
+    {
+        id: 300, name: 'Maverick Pilot', price: 450, originalPrice: null, productType: 'sunglasses',
+        gender: 'Men', frameShape: 'Aviator', lensColor: 'Black', material: 'Metal', images: [eyewearImages[0], eyewearImages[2]],
+        description: 'Teardrop aviators forged in high-tension metal with midnight black filtering lenses.', isBestseller: true, isNew: false, inStock: true,
+    },
+    {
+        id: 301, name: 'Commander Pro', price: 620, originalPrice: 699, productType: 'sunglasses',
+        gender: 'Men', frameShape: 'Aviator', lensColor: 'Black', material: 'Titanium', images: [eyewearImages[4], eyewearImages[5]],
+        description: 'Ultra-premium titanium aviators built for extremes and zero-glare.', isBestseller: false, isNew: true, inStock: true,
+    },
+    // 2 Men Wayfarer Brown lens prices: 380, 290
+    {
+        id: 302, name: 'Coastline Cruiser', price: 380, originalPrice: null, productType: 'sunglasses',
+        gender: 'Men', frameShape: 'Wayfarer', lensColor: 'Brown', material: 'Acetate', images: [eyewearImages[1], eyewearImages[3]],
+        description: 'The definitive acetate wayfarer with warm brown amber tints for heightened contrast.', isBestseller: true, isNew: false, inStock: true,
+    },
+    {
+        id: 303, name: 'Rebel Horizon', price: 290, originalPrice: null, productType: 'sunglasses',
+        gender: 'Men', frameShape: 'Wayfarer', lensColor: 'Brown', material: 'Acetate', images: [eyewearImages[5], eyewearImages[0]],
+        description: 'An aggressive angle on the classic wayfarer built for casual sun protection.', isBestseller: false, isNew: true, inStock: true,
+    },
+    // 2 Women Cat-Eye Mirror lens prices: 520, 410
+    {
+        id: 304, name: 'Galactic Diva', price: 520, originalPrice: null, productType: 'sunglasses',
+        gender: 'Women', frameShape: 'Cat-Eye', lensColor: 'Mirror', material: 'Metal', images: [eyewearImages[3], eyewearImages[2]],
+        description: 'Razor-thin metal structures encasing stunning full-mirror polarized lenses.', isBestseller: false, isNew: true, inStock: true,
+    },
+    {
+        id: 305, name: 'Flash Sweep', price: 410, originalPrice: 490, productType: 'sunglasses',
+        gender: 'Women', frameShape: 'Cat-Eye', lensColor: 'Mirror', material: 'Acetate', images: [eyewearImages[2], eyewearImages[1]],
+        description: 'Thick acetate frames popping alongside electric silver-mirrored optics.', isBestseller: true, isNew: false, inStock: true,
+    },
+    // 2 Kids Round Grey lens prices: 199, 249
+    {
+        id: 306, name: 'Sun Buddy Round', price: 199, originalPrice: null, productType: 'sunglasses',
+        gender: 'Kids', frameShape: 'Round', lensColor: 'Grey', material: 'TR90', images: [eyewearImages[0], eyewearImages[4]],
+        description: 'Flexible rubberized round frames offering complete UV protection through grey lenses.', isBestseller: true, isNew: false, inStock: true,
+    },
+    {
+        id: 307, name: 'Mini Artist', price: 249, originalPrice: null, productType: 'sunglasses',
+        gender: 'Kids', frameShape: 'Round', lensColor: 'Grey', material: 'TR90', images: [eyewearImages[5], eyewearImages[3]],
+        description: 'Stylish circular shades for the sophisticated playground attendee.', isBestseller: false, isNew: true, inStock: true,
+    },
+    // 2 Unisex Shield Green lens prices: 680, 750
+    {
+        id: 308, name: 'Future Visor', price: 680, originalPrice: null, productType: 'sunglasses',
+        gender: 'Unisex', frameShape: 'Shield', lensColor: 'Green', material: 'TR90', images: [eyewearImages[1], eyewearImages[5]],
+        description: 'Massive monolithic lens offering panoramic styling and vintage green hues.', isBestseller: false, isNew: true, inStock: true,
+    },
+    {
+        id: 309, name: 'Velocity Guard', price: 750, originalPrice: 850, productType: 'sunglasses',
+        gender: 'Unisex', frameShape: 'Shield', lensColor: 'Green', material: 'Titanium', images: [eyewearImages[4], eyewearImages[2]],
+        description: 'Frameless titanium mounted shield lens. Performance racing meets high fashion.', isBestseller: true, isNew: false, inStock: true,
     },
 
     // ── ACCESSORIES ──
@@ -286,11 +416,9 @@ export const products = [
         originalPrice: null,
         productType: 'accessories',
         accessoryType: 'Cases',
-        gender: 'Unisex',
-        colors: ['#3D2B1F', '#1A1A1A'],
-        images: ['https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&q=80'],
-        description:
-            'Premium full-grain leather hard case with soft microfiber interior. Handstitched details and magnetic closure protect your frames in style.',
+        material: 'Acetate',
+        images: [eyewearImages[0]],
+        description: 'Premium full-grain leather hard case with soft microfiber interior. Handstitched details and magnetic closure.',
         isBestseller: true,
         isNew: false,
         inStock: true,
@@ -302,11 +430,9 @@ export const products = [
         originalPrice: 59,
         productType: 'accessories',
         accessoryType: 'Cleaning Kits',
-        gender: 'Unisex',
-        colors: [],
-        images: ['https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&q=80'],
-        description:
-            'Complete lens care set with anti-fog spray, microfiber cloth, precision screwdriver, and nose pad replacements. Everything for daily lens maintenance.',
+        material: 'Acetate',
+        images: [eyewearImages[2]],
+        description: 'Complete lens care set with anti-fog spray, microfiber cloth, precision screwdriver, and nose pad replacements.',
         isBestseller: false,
         isNew: true,
         inStock: true,
@@ -318,11 +444,9 @@ export const products = [
         originalPrice: null,
         productType: 'accessories',
         accessoryType: 'Chains and Cords',
-        gender: 'Women',
-        colors: ['#C8A96E'],
-        images: ['https://images.unsplash.com/photo-1529271230144-e8c648ef570d?w=600&q=80'],
-        description:
-            'Delicate 18k gold-plated glasses chain with adjustable silicone grips. Transitions from functional to statement jewellery effortlessly.',
+        material: 'Stainless Steel',
+        images: [eyewearImages[4]],
+        description: 'Delicate 18k gold-plated glasses chain with adjustable silicone grips.',
         isBestseller: true,
         isNew: true,
         inStock: true,
@@ -334,11 +458,9 @@ export const products = [
         originalPrice: null,
         productType: 'accessories',
         accessoryType: 'Chains and Cords',
-        gender: 'Men',
-        colors: ['#1A1A1A'],
-        images: ['https://images.unsplash.com/photo-1529271230144-e8c648ef570d?w=600&q=80'],
-        description:
-            'Ultra-lightweight braided nylon cord with secure temple hooks. Designed for active use without the bulk.',
+        material: 'Stainless Steel',
+        images: [eyewearImages[5]],
+        description: 'Ultra-lightweight braided nylon cord with secure temple hooks.',
         isBestseller: false,
         isNew: false,
         inStock: true,
@@ -350,11 +472,9 @@ export const products = [
         originalPrice: null,
         productType: 'accessories',
         accessoryType: 'Repair Kits',
-        gender: 'Unisex',
-        colors: [],
-        images: ['https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&q=80'],
-        description:
-            'Compact toolkit with 6 precision screwdrivers, assorted screws, nose pads, and temple tips. Travel-friendly magnetic case.',
+        material: 'Stainless Steel',
+        images: [eyewearImages[3]],
+        description: 'Compact toolkit with 6 precision screwdrivers, assorted screws, nose pads, and temple tips.',
         isBestseller: false,
         isNew: false,
         inStock: true,
@@ -366,11 +486,9 @@ export const products = [
         originalPrice: null,
         productType: 'accessories',
         accessoryType: 'Lens Cloths',
-        gender: 'Unisex',
-        colors: ['#1A1A1A', '#F0EDE6'],
-        images: ['https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&q=80'],
-        description:
-            'Set of 4 premium microfiber lens cloths in signature EYEMOOD packaging. Ultra-soft weave safely removes oils and smudges.',
+        material: 'Acetate',
+        images: [eyewearImages[1]],
+        description: 'Set of 4 premium microfiber lens cloths in signature EYEMOOD packaging.',
         isBestseller: false,
         isNew: true,
         inStock: true,
@@ -382,33 +500,17 @@ export const products = [
         originalPrice: 149,
         productType: 'accessories',
         accessoryType: 'Cases',
-        gender: 'Unisex',
-        colors: ['#1A1A1A', '#8B7355'],
-        images: ['https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600&q=80'],
-        description:
-            'Crushproof hard shell case with dual-frame compartments. TSA-friendly design fits two pairs side by side for travel.',
+        material: 'Acetate',
+        images: [eyewearImages[0]],
+        description: 'Crushproof hard shell case with dual-frame compartments. TSA-friendly design fits two pairs.',
         isBestseller: false,
         isNew: true,
         inStock: true,
     },
 ];
 
-// Gender values
-export const genders = ['Men', 'Women', 'Unisex'];
-
-// ── Eyeglasses filter options ──
-export const eyeglassesFrameShapes = ['Round', 'Square', 'Cat-Eye', 'Rectangular', 'Oval'];
-export const eyeglassesLensTypes = ['Clear', 'Anti-Reflective', 'Blue Light Block', 'Photochromic'];
-export const eyeglassesMaterials = ['Acetate', 'Metal', 'Titanium', 'TR90'];
-
-// ── Sunglasses filter options ──
-export const sunglassesFrameShapes = ['Aviator', 'Wayfarer', 'Round', 'Cat-Eye', 'Shield', 'Wrap'];
-export const sunglassesLensColors = ['Black', 'Brown', 'Grey', 'Green', 'Mirror', 'Gradient'];
-
-// ── Accessories filter options ──
-export const accessoryTypes = ['Cases', 'Cleaning Kits', 'Chains and Cords', 'Repair Kits', 'Lens Cloths'];
-
-// Legacy exports for backward compatibility
+// Re-export required arrays
+export const genders = ['Men', 'Women', 'Kids', 'Unisex'];
 export const categories = ['Men', 'Women', 'Unisex'];
 export const frameShapes = ['Round', 'Square', 'Cat-Eye', 'Aviator', 'Rectangular', 'Oval', 'Wayfarer', 'Shield', 'Wrap'];
 export const lensTypes = ['Clear', 'Tinted', 'Photochromic', 'Anti-Reflective', 'Blue Light Block'];
